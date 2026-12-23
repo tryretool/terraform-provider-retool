@@ -4,6 +4,8 @@ All URIs are relative to *https://stable-4-0.retool.dev/api/v2*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**UsageAiCreditsGet**](UsageAPI.md#UsageAiCreditsGet) | **Get** /usage/ai_credits | Get AI credit usage
+[**UsageAiTokensByokGet**](UsageAPI.md#UsageAiTokensByokGet) | **Get** /usage/ai_tokens/byok | Get BYOK AI token usage
 [**UsageAppDetailsGet**](UsageAPI.md#UsageAppDetailsGet) | **Get** /usage/app_details | Get app usage details
 [**UsageAppSummaryGet**](UsageAPI.md#UsageAppSummaryGet) | **Get** /usage/app_summary | Get app usage summaries
 [**UsageGet**](UsageAPI.md#UsageGet) | **Get** /usage | Get usage summary
@@ -11,6 +13,154 @@ Method | HTTP request | Description
 [**UsageUserDetailsGet**](UsageAPI.md#UsageUserDetailsGet) | **Get** /usage/user_details | Get user usage details
 [**UsageUserSummaryGet**](UsageAPI.md#UsageUserSummaryGet) | **Get** /usage/user_summary | Get user usage summaries
 
+
+
+## UsageAiCreditsGet
+
+> UsageAiCreditsGet200Response UsageAiCreditsGet(ctx).StartDate(startDate).OrgIds(orgIds).EndDate(endDate).Limit(limit).NextToken(nextToken).Execute()
+
+Get AI credit usage
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	startDate := "2024-01-15" // string | 
+	orgIds := "org_id1,org_id2" // string |  (optional)
+	endDate := "2024-01-30" // string |  (optional)
+	limit := int32(50) // int32 |  (optional)
+	nextToken := "eyJ2ZXJzaW9uIjoxLCJkYXkiOiIyMDI2LTAxLTAyIn0..." // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.UsageAPI.UsageAiCreditsGet(context.Background()).StartDate(startDate).OrgIds(orgIds).EndDate(endDate).Limit(limit).NextToken(nextToken).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `UsageAPI.UsageAiCreditsGet``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UsageAiCreditsGet`: UsageAiCreditsGet200Response
+	fmt.Fprintf(os.Stdout, "Response from `UsageAPI.UsageAiCreditsGet`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUsageAiCreditsGetRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **startDate** | **string** |  | 
+ **orgIds** | **string** |  | 
+ **endDate** | **string** |  | 
+ **limit** | **int32** |  | 
+ **nextToken** | **string** |  | 
+
+### Return type
+
+[**UsageAiCreditsGet200Response**](UsageAiCreditsGet200Response.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UsageAiTokensByokGet
+
+> UsageAiTokensByokGet200Response UsageAiTokensByokGet(ctx).StartDate(startDate).OrgIds(orgIds).EndDate(endDate).Limit(limit).NextToken(nextToken).Execute()
+
+Get BYOK AI token usage
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	startDate := "2024-01-15" // string | 
+	orgIds := "org_id1,org_id2" // string |  (optional)
+	endDate := "2024-01-30" // string |  (optional)
+	limit := int32(50) // int32 |  (optional)
+	nextToken := "eyJ2ZXJzaW9uIjoxLCJkYXkiOiIyMDI2LTAxLTAyIn0..." // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.UsageAPI.UsageAiTokensByokGet(context.Background()).StartDate(startDate).OrgIds(orgIds).EndDate(endDate).Limit(limit).NextToken(nextToken).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `UsageAPI.UsageAiTokensByokGet``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UsageAiTokensByokGet`: UsageAiTokensByokGet200Response
+	fmt.Fprintf(os.Stdout, "Response from `UsageAPI.UsageAiTokensByokGet`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUsageAiTokensByokGetRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **startDate** | **string** |  | 
+ **orgIds** | **string** |  | 
+ **endDate** | **string** |  | 
+ **limit** | **int32** |  | 
+ **nextToken** | **string** |  | 
+
+### Return type
+
+[**UsageAiTokensByokGet200Response**](UsageAiTokensByokGet200Response.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## UsageAppDetailsGet

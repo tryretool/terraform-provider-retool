@@ -1,0 +1,174 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 205
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: |
+            {"controls":[{"control_type":"AI_USAGE_NOTIFICATION","subject_type":"ADMIN_ORG_AND_SPACES","threshold":200,"usage_target":"anthropic___:::___claude-sonnet-4-5","usage_target_type":"BYOK_SPECIFIC_MODEL"}]}
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/usage_controls
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 290
+        uncompressed: false
+        body: '{"success":true,"data":[{"usage_control_id":"aaaaaaaa-aaaa-aaaa-aaaa-000000000008","control_type":"AI_USAGE_NOTIFICATION","subject_type":"ADMIN_ORG_AND_SPACES","subject_email":null,"subject_group_id":null,"subject_org_sid":"org_admin_123","subject_retoolos_agent_id":null,"threshold":200}]}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 894.885µs
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/usage_controls?limit=100
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 1173
+        uncompressed: false
+        body: '{"success":true,"data":[{"id":"aaaaaaaa-aaaa-aaaa-aaaa-000000000008","control_type":"AI_USAGE_NOTIFICATION","subject_type":"ADMIN_ORG_AND_SPACES","subject_email":null,"subject_group_id":null,"subject_org_sid":"org_admin_123","subject_retoolos_agent_id":null,"usage_target_type":"BYOK_SPECIFIC_MODEL","usage_target":"anthropic___:::___claude-sonnet-4-5","threshold":200,"updated_at":"2026-12-23T12:00:00.000Z"},{"id":"11111111-1111-1111-1111-111111111111","control_type":"AI_USAGE_BLOCK","subject_type":"EMAIL","subject_email":"ai-controls@example.com","subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":null,"usage_target_type":"AI_CREDITS_ALL_MODELS","usage_target":null,"threshold":1000,"updated_at":"2026-12-20T10:00:00.000Z"},{"id":"22222222-2222-2222-2222-222222222222","control_type":"AI_USAGE_NOTIFICATION","subject_type":"RETOOLOS_AGENT","subject_email":null,"subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":"33333333-4444-5555-6666-777777777777","usage_target_type":"BYOK_ALL_MODELS","usage_target":null,"threshold":5000,"updated_at":"2026-12-19T10:00:00.000Z"}],"total_count":3,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 416.814µs
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/usage_controls?limit=100
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 1173
+        uncompressed: false
+        body: '{"success":true,"data":[{"id":"aaaaaaaa-aaaa-aaaa-aaaa-000000000008","control_type":"AI_USAGE_NOTIFICATION","subject_type":"ADMIN_ORG_AND_SPACES","subject_email":null,"subject_group_id":null,"subject_org_sid":"org_admin_123","subject_retoolos_agent_id":null,"usage_target_type":"BYOK_SPECIFIC_MODEL","usage_target":"anthropic___:::___claude-sonnet-4-5","threshold":200,"updated_at":"2026-12-23T12:00:00.000Z"},{"id":"11111111-1111-1111-1111-111111111111","control_type":"AI_USAGE_BLOCK","subject_type":"EMAIL","subject_email":"ai-controls@example.com","subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":null,"usage_target_type":"AI_CREDITS_ALL_MODELS","usage_target":null,"threshold":1000,"updated_at":"2026-12-20T10:00:00.000Z"},{"id":"22222222-2222-2222-2222-222222222222","control_type":"AI_USAGE_NOTIFICATION","subject_type":"RETOOLOS_AGENT","subject_email":null,"subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":"33333333-4444-5555-6666-777777777777","usage_target_type":"BYOK_ALL_MODELS","usage_target":null,"threshold":5000,"updated_at":"2026-12-19T10:00:00.000Z"}],"total_count":3,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 565.323µs
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/usage_controls?limit=100
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 1173
+        uncompressed: false
+        body: '{"success":true,"data":[{"id":"aaaaaaaa-aaaa-aaaa-aaaa-000000000008","control_type":"AI_USAGE_NOTIFICATION","subject_type":"ADMIN_ORG_AND_SPACES","subject_email":null,"subject_group_id":null,"subject_org_sid":"org_admin_123","subject_retoolos_agent_id":null,"usage_target_type":"BYOK_SPECIFIC_MODEL","usage_target":"anthropic___:::___claude-sonnet-4-5","threshold":200,"updated_at":"2026-12-23T12:00:00.000Z"},{"id":"11111111-1111-1111-1111-111111111111","control_type":"AI_USAGE_BLOCK","subject_type":"EMAIL","subject_email":"ai-controls@example.com","subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":null,"usage_target_type":"AI_CREDITS_ALL_MODELS","usage_target":null,"threshold":1000,"updated_at":"2026-12-20T10:00:00.000Z"},{"id":"22222222-2222-2222-2222-222222222222","control_type":"AI_USAGE_NOTIFICATION","subject_type":"RETOOLOS_AGENT","subject_email":null,"subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":"33333333-4444-5555-6666-777777777777","usage_target_type":"BYOK_ALL_MODELS","usage_target":null,"threshold":5000,"updated_at":"2026-12-19T10:00:00.000Z"}],"total_count":3,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 600.118µs
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 264
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: |
+            {"controls":[{"control_type":"AI_USAGE_NOTIFICATION","subject_type":"ADMIN_ORG_AND_SPACES","threshold":null,"usage_control_id":"aaaaaaaa-aaaa-aaaa-aaaa-000000000008","usage_target":"anthropic___:::___claude-sonnet-4-5","usage_target_type":"BYOK_SPECIFIC_MODEL"}]}
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/usage_controls
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 257
+        uncompressed: false
+        body: '{"success":true,"data":[{"usage_control_id":null,"control_type":"AI_USAGE_NOTIFICATION","subject_type":"ADMIN_ORG_AND_SPACES","subject_email":null,"subject_group_id":null,"subject_org_sid":"org_admin_123","subject_retoolos_agent_id":null,"threshold":null}]}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 604.307µs

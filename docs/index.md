@@ -23,6 +23,9 @@ The access token should have the following scopes:
 - users:read, users:write
 - resources:read, resources:write
 - resource_configurations:read, resource_configurations:write
+- ai_controls:read, ai_controls:write
+
+AI usage controls also require the `AIUsageControls` plan feature and a token for the admin organization. The `retool_ai_usage` data source calls the AI usage history endpoints, which require the `PublicApi` plan feature and an access token with exactly one usage scope: `usage:organization`, `usage:spaces`, or `usage:license`.
 
 
 ## Example Usage

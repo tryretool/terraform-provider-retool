@@ -98,6 +98,13 @@ All URIs are relative to *https://stable-4-0.retool.dev/api/v2*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AIControlsAPI* | [**AiControlsAdminOrgGet**](docs/AIControlsAPI.md#aicontrolsadminorgget) | **Get** /ai_controls/admin_org | Get the AI control admin organization
+*AIControlsAPI* | [**AiControlsAgentsGet**](docs/AIControlsAPI.md#aicontrolsagentsget) | **Get** /ai_controls/agents | List AI control agents
+*AIControlsAPI* | [**AiControlsAiModelsGet**](docs/AIControlsAPI.md#aicontrolsaimodelsget) | **Get** /ai_controls/ai_models | List AI control models
+*AIControlsAPI* | [**AiControlsGroupsGet**](docs/AIControlsAPI.md#aicontrolsgroupsget) | **Get** /ai_controls/groups | List AI control groups
+*AIControlsAPI* | [**AiControlsUsageControlsGet**](docs/AIControlsAPI.md#aicontrolsusagecontrolsget) | **Get** /ai_controls/usage_controls | List AI usage controls
+*AIControlsAPI* | [**AiControlsUsageControlsPost**](docs/AIControlsAPI.md#aicontrolsusagecontrolspost) | **Post** /ai_controls/usage_controls | Save AI usage controls
+*AIControlsAPI* | [**AiControlsUsersGet**](docs/AIControlsAPI.md#aicontrolsusersget) | **Get** /ai_controls/users | List AI control users
 *AccessRequestsAPI* | [**AccessRequestsAccessRequestIdGet**](docs/AccessRequestsAPI.md#accessrequestsaccessrequestidget) | **Get** /access_requests/{accessRequestId} | Get an access request
 *AccessRequestsAPI* | [**AccessRequestsAccessRequestIdPatch**](docs/AccessRequestsAPI.md#accessrequestsaccessrequestidpatch) | **Patch** /access_requests/{accessRequestId} | Approve or deny an access request
 *AccessRequestsAPI* | [**AccessRequestsGet**](docs/AccessRequestsAPI.md#accessrequestsget) | **Get** /access_requests | List access requests
@@ -216,6 +223,8 @@ Class | Method | HTTP request | Description
 *SpacesAPI* | [**SpacesSpaceIdDelete**](docs/SpacesAPI.md#spacesspaceiddelete) | **Delete** /spaces/{spaceId} | Delete a space
 *SpacesAPI* | [**SpacesSpaceIdGet**](docs/SpacesAPI.md#spacesspaceidget) | **Get** /spaces/{spaceId} | Get a space
 *SpacesAPI* | [**SpacesSpaceIdPut**](docs/SpacesAPI.md#spacesspaceidput) | **Put** /spaces/{spaceId} | Update a space
+*UsageAPI* | [**UsageAiCreditsGet**](docs/UsageAPI.md#usageaicreditsget) | **Get** /usage/ai_credits | Get AI credit usage
+*UsageAPI* | [**UsageAiTokensByokGet**](docs/UsageAPI.md#usageaitokensbyokget) | **Get** /usage/ai_tokens/byok | Get BYOK AI token usage
 *UsageAPI* | [**UsageAppDetailsGet**](docs/UsageAPI.md#usageappdetailsget) | **Get** /usage/app_details | Get app usage details
 *UsageAPI* | [**UsageAppSummaryGet**](docs/UsageAPI.md#usageappsummaryget) | **Get** /usage/app_summary | Get app usage summaries
 *UsageAPI* | [**UsageGet**](docs/UsageAPI.md#usageget) | **Get** /usage | Get usage summary
@@ -272,6 +281,27 @@ Class | Method | HTTP request | Description
  - [AccessTokensPost200ResponseData](docs/AccessTokensPost200ResponseData.md)
  - [AccessTokensPostRequest](docs/AccessTokensPostRequest.md)
  - [AddOperation](docs/AddOperation.md)
+ - [AiControlsAdminOrgGet200Response](docs/AiControlsAdminOrgGet200Response.md)
+ - [AiControlsAdminOrgGet200ResponseData](docs/AiControlsAdminOrgGet200ResponseData.md)
+ - [AiControlsAgentsGet200Response](docs/AiControlsAgentsGet200Response.md)
+ - [AiControlsAgentsGet200ResponseDataInner](docs/AiControlsAgentsGet200ResponseDataInner.md)
+ - [AiControlsAiModelsGet200Response](docs/AiControlsAiModelsGet200Response.md)
+ - [AiControlsAiModelsGet200ResponseDataInner](docs/AiControlsAiModelsGet200ResponseDataInner.md)
+ - [AiControlsGroupsGet200Response](docs/AiControlsGroupsGet200Response.md)
+ - [AiControlsGroupsGet200ResponseDataInner](docs/AiControlsGroupsGet200ResponseDataInner.md)
+ - [AiControlsUsageControlsGet200Response](docs/AiControlsUsageControlsGet200Response.md)
+ - [AiControlsUsageControlsGet200ResponseDataInner](docs/AiControlsUsageControlsGet200ResponseDataInner.md)
+ - [AiControlsUsageControlsPost200Response](docs/AiControlsUsageControlsPost200Response.md)
+ - [AiControlsUsageControlsPost200ResponseDataInner](docs/AiControlsUsageControlsPost200ResponseDataInner.md)
+ - [AiControlsUsageControlsPostRequest](docs/AiControlsUsageControlsPostRequest.md)
+ - [AiControlsUsageControlsPostRequestControlsInner](docs/AiControlsUsageControlsPostRequestControlsInner.md)
+ - [AiControlsUsageControlsPostRequestControlsInnerOneOf](docs/AiControlsUsageControlsPostRequestControlsInnerOneOf.md)
+ - [AiControlsUsageControlsPostRequestControlsInnerOneOf1](docs/AiControlsUsageControlsPostRequestControlsInnerOneOf1.md)
+ - [AiControlsUsageControlsPostRequestControlsInnerOneOf2](docs/AiControlsUsageControlsPostRequestControlsInnerOneOf2.md)
+ - [AiControlsUsageControlsPostRequestControlsInnerOneOf3](docs/AiControlsUsageControlsPostRequestControlsInnerOneOf3.md)
+ - [AiControlsUsageControlsPostRequestControlsInnerOneOf4](docs/AiControlsUsageControlsPostRequestControlsInnerOneOf4.md)
+ - [AiControlsUsersGet200Response](docs/AiControlsUsersGet200Response.md)
+ - [AiControlsUsersGet200ResponseDataInner](docs/AiControlsUsersGet200ResponseDataInner.md)
  - [AnalyticsIntegrationsSettings](docs/AnalyticsIntegrationsSettings.md)
  - [AnthropicOptions](docs/AnthropicOptions.md)
  - [AnthropicOptionsOneOf](docs/AnthropicOptionsOneOf.md)
@@ -591,6 +621,10 @@ Class | Method | HTTP request | Description
  - [SsoConfiguration](docs/SsoConfiguration.md)
  - [TestOperation](docs/TestOperation.md)
  - [Usage](docs/Usage.md)
+ - [UsageAiCreditsGet200Response](docs/UsageAiCreditsGet200Response.md)
+ - [UsageAiCreditsGet200ResponseDataInner](docs/UsageAiCreditsGet200ResponseDataInner.md)
+ - [UsageAiTokensByokGet200Response](docs/UsageAiTokensByokGet200Response.md)
+ - [UsageAiTokensByokGet200ResponseDataInner](docs/UsageAiTokensByokGet200ResponseDataInner.md)
  - [UsageAnalyticsOrganization](docs/UsageAnalyticsOrganization.md)
  - [UsageAppDetailsGet200Response](docs/UsageAppDetailsGet200Response.md)
  - [UsageAppDetailsGet200ResponseData](docs/UsageAppDetailsGet200ResponseData.md)

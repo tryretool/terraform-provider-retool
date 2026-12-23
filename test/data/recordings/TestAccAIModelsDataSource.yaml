@@ -1,0 +1,102 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/ai_models?limit=100
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 457
+        uncompressed: false
+        body: '{"success":true,"data":[{"provider_name":"anthropic","model":"claude-sonnet-4-5","usage_target":"anthropic___:::___claude-sonnet-4-5","allowed_for_managed_keys":true,"shared_ai_credits_usage":1234567890.25,"byok_token_usage":2000000000},{"provider_name":"openAI","model":"gpt-4o","usage_target":"openAI___:::___gpt-4o","allowed_for_managed_keys":false,"shared_ai_credits_usage":0,"byok_token_usage":75.5}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 930.826µs
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/ai_models?limit=100
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 457
+        uncompressed: false
+        body: '{"success":true,"data":[{"provider_name":"anthropic","model":"claude-sonnet-4-5","usage_target":"anthropic___:::___claude-sonnet-4-5","allowed_for_managed_keys":true,"shared_ai_credits_usage":1234567890.25,"byok_token_usage":2000000000},{"provider_name":"openAI","model":"gpt-4o","usage_target":"openAI___:::___gpt-4o","allowed_for_managed_keys":false,"shared_ai_credits_usage":0,"byok_token_usage":75.5}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 500.364µs
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/ai_models?limit=100
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 457
+        uncompressed: false
+        body: '{"success":true,"data":[{"provider_name":"anthropic","model":"claude-sonnet-4-5","usage_target":"anthropic___:::___claude-sonnet-4-5","allowed_for_managed_keys":true,"shared_ai_credits_usage":1234567890.25,"byok_token_usage":2000000000},{"provider_name":"openAI","model":"gpt-4o","usage_target":"openAI___:::___gpt-4o","allowed_for_managed_keys":false,"shared_ai_credits_usage":0,"byok_token_usage":75.5}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 574.878µs
