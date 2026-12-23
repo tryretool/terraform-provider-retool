@@ -21,6 +21,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"golang.org/x/mod/semver"
 
+	"github.com/tryretool/terraform-provider-retool/internal/provider/aimodels"
+	"github.com/tryretool/terraform-provider-retool/internal/provider/aiusage"
+	"github.com/tryretool/terraform-provider-retool/internal/provider/aiusagecontrol"
 	"github.com/tryretool/terraform-provider-retool/internal/provider/configurationvariable"
 	"github.com/tryretool/terraform-provider-retool/internal/provider/environments"
 	"github.com/tryretool/terraform-provider-retool/internal/provider/folder"
@@ -338,6 +341,9 @@ func (p *retoolProvider) DataSources(_ context.Context) []func() datasource.Data
 		group.NewDataSource,
 		environments.NewDataSource,
 		user.NewDataSource,
+		aiusagecontrol.NewDataSource,
+		aimodels.NewDataSource,
+		aiusage.NewDataSource,
 	}
 }
 
@@ -356,5 +362,6 @@ func (p *retoolProvider) Resources(_ context.Context) []func() resource.Resource
 		configurationvariable.NewResource,
 		environments.NewResource,
 		user.NewResource,
+		aiusagecontrol.NewResource,
 	}
 }

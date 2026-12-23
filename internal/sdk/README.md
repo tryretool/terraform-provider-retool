@@ -92,6 +92,14 @@ You can understand what commands to run to build the library, and get more conte
 
 Following that a cursor agent was able to make remarkable progress on updating the provider code to respect this, including tests.
 
+## Notes from adding AI controls and AI usage endpoints
+
+Added the `/ai_controls/*` paths (users, groups, agents, ai_models, usage_controls GET/POST, admin_org) and the `/usage/ai_credits` and `/usage/ai_tokens/byok` paths to the 4.0 spec, matching the public API v2 contract from retool_development#94787. The paths were copied into `openAPISpec.json` without replacing the rest of the spec, and the SDK was regenerated with OpenAPI Generator 7.6.0 and the stale-file cleanup from AGENTS.md.
+
+- Numeric fields that the provider exposes or sends (thresholds, usage counts, and all-model/specific-model statistics) use `format: double` and IDs use `format: int64` in the spec fragments, so the generated Go models use `float64`/`int64` instead of the generator's default `float32`. This preserves precision for large thresholds and token counts while keeping the JSON contract unchanged.
+- No new spec transform was needed. `transform_spec.py` and `fix_generated_code.sh` were left unchanged.
+- Unit tests and acceptance replay tests for the new resource and data sources pass.
+
 ## Notes from updating to 4.0.0
 
 Updated from 2.12.0 to 4.0.0 (Retool stable 3.334 -> 4.0).

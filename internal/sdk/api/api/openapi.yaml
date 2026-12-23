@@ -5225,6 +5225,401 @@ paths:
       x-badges:
       - color: blue
         label: Enterprise
+  /ai_controls/users:
+    get:
+      description: "Returns the users in the admin organization and its spaces, with\
+        \ their AI credit and token usage for the current cycle and the groups they\
+        \ belong to. Requires the `ai_controls:read` or `ai_controls:write` scope."
+      parameters:
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          description: "Maximum number of items to return per page. Defaults to 50.\
+            \ Valid range: 1-100."
+          example: 50
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: next_token
+        required: false
+        schema:
+          description: Cursor token for retrieving the next page of results. Obtained
+            from the next_token field of a previous paginated response. Only valid
+            when the limit parameter is also provided.
+          example: eyJsYXN0SWQiOjEyM30...
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_ai_controls_users_get_200_response'
+          description: A paginated list of users.
+      summary: List AI control users
+      tags:
+      - AI Controls
+      x-badges:
+      - color: blue
+        label: Enterprise
+  /ai_controls/groups:
+    get:
+      description: "Returns the groups in the admin organization and its spaces, with\
+        \ their user counts. Requires the `ai_controls:read` or `ai_controls:write`\
+        \ scope."
+      parameters:
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          description: "Maximum number of items to return per page. Defaults to 50.\
+            \ Valid range: 1-100."
+          example: 50
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: next_token
+        required: false
+        schema:
+          description: Cursor token for retrieving the next page of results. Obtained
+            from the next_token field of a previous paginated response. Only valid
+            when the limit parameter is also provided.
+          example: eyJsYXN0SWQiOjEyM30...
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_ai_controls_groups_get_200_response'
+          description: A paginated list of groups.
+      summary: List AI control groups
+      tags:
+      - AI Controls
+      x-badges:
+      - color: blue
+        label: Enterprise
+  /ai_controls/agents:
+    get:
+      description: "Returns the shared (group-owned) RetoolOS agents in the admin\
+        \ organization and its spaces, with their AI credit and token usage for the\
+        \ current cycle and their owning group. Requires the `ai_controls:read` or\
+        \ `ai_controls:write` scope."
+      parameters:
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          description: "Maximum number of items to return per page. Defaults to 50.\
+            \ Valid range: 1-100."
+          example: 50
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: next_token
+        required: false
+        schema:
+          description: Cursor token for retrieving the next page of results. Obtained
+            from the next_token field of a previous paginated response. Only valid
+            when the limit parameter is also provided.
+          example: eyJsYXN0SWQiOjEyM30...
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_ai_controls_agents_get_200_response'
+          description: A paginated list of shared RetoolOS agents.
+      summary: List AI control agents
+      tags:
+      - AI Controls
+      x-badges:
+      - color: blue
+        label: Enterprise
+  /ai_controls/ai_models:
+    get:
+      description: "Returns the AI models that usage limits can apply to, with their\
+        \ usage for the current cycle and the encoded `usage_target` to pass when\
+        \ creating a per-model limit. Requires the `ai_controls:read` or `ai_controls:write`\
+        \ scope."
+      parameters:
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          description: "Maximum number of items to return per page. Defaults to 50.\
+            \ Valid range: 1-100."
+          example: 50
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: next_token
+        required: false
+        schema:
+          description: Cursor token for retrieving the next page of results. Obtained
+            from the next_token field of a previous paginated response. Only valid
+            when the limit parameter is also provided.
+          example: eyJsYXN0SWQiOjEyM30...
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_ai_controls_ai_models_get_200_response'
+          description: A paginated list of AI models.
+      summary: List AI control models
+      tags:
+      - AI Controls
+      x-badges:
+      - color: blue
+        label: Enterprise
+  /ai_controls/usage_controls:
+    get:
+      description: "Returns the usage limits configured on the admin organization,\
+        \ newest first. Requires the `ai_controls:read` or `ai_controls:write` scope."
+      parameters:
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          description: "Maximum number of items to return per page. Defaults to 50.\
+            \ Valid range: 1-100."
+          example: 50
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: next_token
+        required: false
+        schema:
+          description: Cursor token for retrieving the next page of results. Obtained
+            from the next_token field of a previous paginated response. Only valid
+            when the limit parameter is also provided.
+          example: eyJsYXN0SWQiOjEyM30...
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_ai_controls_usage_controls_get_200_response'
+          description: A paginated list of usage controls.
+      summary: List AI usage controls
+      tags:
+      - AI Controls
+      x-badges:
+      - color: blue
+        label: Enterprise
+    post:
+      description: "Creates, updates, or removes usage limits for users, groups, RetoolOS\
+        \ agents, organizations, or specific models. Saving a control with a null\
+        \ threshold removes that limit. The controls in a request are saved in one\
+        \ transaction. Requires the `ai_controls:write` scope."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/_ai_controls_usage_controls_post_request'
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_ai_controls_usage_controls_post_200_response'
+          description: "The saved usage controls, in request order."
+      summary: Save AI usage controls
+      tags:
+      - AI Controls
+      x-badges:
+      - color: blue
+        label: Enterprise
+  /ai_controls/admin_org:
+    get:
+      description: Returns the admin organization ID and the monthly AI credits included
+        per builder seat. Requires the `ai_controls:read` or `ai_controls:write` scope.
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_ai_controls_admin_org_get_200_response'
+          description: The admin organization AI credit allocation.
+      summary: Get the AI control admin organization
+      tags:
+      - AI Controls
+      x-badges:
+      - color: blue
+        label: Enterprise
+  /usage/ai_credits:
+    get:
+      description: "Returns a daily time series of AI credits consumed through Retool-managed\
+        \ AI providers, broken down by day, root organization, model, provider, user,\
+        \ and credit pool. Rows include `app_id` and `app_name` when every usage record\
+        \ in the row belongs to one app. Results are paginated with a default limit\
+        \ of 50 and support the `limit` and `next_token` query parameters. The API\
+        \ token must have exactly one `usage` scope."
+      parameters:
+      - explode: true
+        in: query
+        name: org_ids
+        required: false
+        schema:
+          description: A comma separated list of org ids to retrieve usage data for
+          example: "org_id1,org_id2"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: start_date
+        required: true
+        schema:
+          description: The start date of the date range
+          example: 2024-01-15
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: end_date
+        required: false
+        schema:
+          description: "The end date of the date range. If not specified, then minimum(start_date\
+            \ + 30 days, today - 1) is used."
+          example: 2024-01-30
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          description: "Maximum number of items to return per page. Defaults to 50.\
+            \ Valid range: 1-100."
+          example: 50
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: next_token
+        required: false
+        schema:
+          description: Cursor token for retrieving the next page of results. Obtained
+            from the next_token field of a previous response.
+          example: eyJ2ZXJzaW9uIjoxLCJkYXkiOiIyMDI2LTAxLTAyIn0...
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_usage_ai_credits_get_200_response'
+          description: The AI credit usage rows for the selected root organizations.
+      summary: Get AI credit usage
+      tags:
+      - Usage
+      x-badges:
+      - color: blue
+        label: Enterprise
+  /usage/ai_tokens/byok:
+    get:
+      description: "Returns a daily time series of AI tokens consumed through customer-provided\
+        \ provider keys, broken down by day, root organization, model, provider, and\
+        \ user. Rows include `app_id` and `app_name` when every usage record in the\
+        \ row belongs to one app. Results are paginated with a default limit of 50\
+        \ and support the `limit` and `next_token` query parameters. The API token\
+        \ must have exactly one `usage` scope."
+      parameters:
+      - explode: true
+        in: query
+        name: org_ids
+        required: false
+        schema:
+          description: A comma separated list of org ids to retrieve usage data for
+          example: "org_id1,org_id2"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: start_date
+        required: true
+        schema:
+          description: The start date of the date range
+          example: 2024-01-15
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: end_date
+        required: false
+        schema:
+          description: "The end date of the date range. If not specified, then minimum(start_date\
+            \ + 30 days, today - 1) is used."
+          example: 2024-01-30
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          description: "Maximum number of items to return per page. Defaults to 50.\
+            \ Valid range: 1-100."
+          example: 50
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: next_token
+        required: false
+        schema:
+          description: Cursor token for retrieving the next page of results. Obtained
+            from the next_token field of a previous response.
+          example: eyJ2ZXJzaW9uIjoxLCJkYXkiOiIyMDI2LTAxLTAyIn0...
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_usage_ai_tokens_byok_get_200_response'
+          description: The BYOK AI token usage rows for the selected organizations.
+      summary: Get BYOK AI token usage
+      tags:
+      - Usage
+      x-badges:
+      - color: blue
+        label: Enterprise
 components:
   parameters: {}
   schemas:
@@ -19004,6 +19399,1165 @@ components:
       required:
       - data
       - success
+      type: object
+    _ai_controls_users_get_200_response_data_inner:
+      additionalProperties: false
+      description: A user that usage limits can apply to.
+      example:
+        shared_ai_credits_usage: 6.027456183070403
+        name: name
+        group_ids:
+        - 0
+        - 0
+        email: email
+        byok_token_usage: 1.4658129805029452
+      properties:
+        email:
+          description: The email address of the user.
+          type: string
+        name:
+          description: The name of the user.
+          type: string
+        group_ids:
+          description: The IDs of the groups the user belongs to.
+          items:
+            format: int64
+            type: integer
+          type: array
+        shared_ai_credits_usage:
+          description: AI credits from the organization pool used by this user in
+            the current cycle.
+          format: double
+          type: number
+        byok_token_usage:
+          description: Tokens used by this user through customer-managed keys in the
+            current cycle.
+          format: double
+          type: number
+      required:
+      - byok_token_usage
+      - email
+      - group_ids
+      - name
+      - shared_ai_credits_usage
+      type: object
+    _ai_controls_users_get_200_response:
+      description: A paginated list of users.
+      example:
+        data:
+        - shared_ai_credits_usage: 6.027456183070403
+          name: name
+          group_ids:
+          - 0
+          - 0
+          email: email
+          byok_token_usage: 1.4658129805029452
+        - shared_ai_credits_usage: 6.027456183070403
+          name: name
+          group_ids:
+          - 0
+          - 0
+          email: email
+          byok_token_usage: 1.4658129805029452
+        success: true
+        total_count: 5.962133916683182
+        has_more: true
+        next_token: next_token
+      properties:
+        success:
+          description: Whether the API request was successful.
+          type: boolean
+        data:
+          description: An array of requested items.
+          items:
+            $ref: '#/components/schemas/_ai_controls_users_get_200_response_data_inner'
+          type: array
+        total_count:
+          description: Total number of items in the response.
+          type: number
+        next_token:
+          description: A token to retrieve the next page of items in the collection.
+          nullable: true
+          type: string
+        has_more:
+          description: Whether there are more items in the collection.
+          type: boolean
+      required:
+      - data
+      - has_more
+      - next_token
+      - success
+      - total_count
+      type: object
+    _ai_controls_groups_get_200_response_data_inner:
+      additionalProperties: false
+      description: A group that usage limits can apply to.
+      example:
+        user_count: 6.027456183070403
+        name: name
+        id: 0
+        org_name: org_name
+      properties:
+        id:
+          description: The ID of the group.
+          format: int64
+          type: integer
+        name:
+          description: The name of the group.
+          type: string
+        user_count:
+          description: The number of users in the group.
+          format: double
+          type: number
+        org_name:
+          description: The name of the organization or space the group belongs to.
+          type: string
+      required:
+      - id
+      - name
+      - org_name
+      - user_count
+      type: object
+    _ai_controls_groups_get_200_response:
+      description: A paginated list of groups.
+      example:
+        data:
+        - user_count: 6.027456183070403
+          name: name
+          id: 0
+          org_name: org_name
+        - user_count: 6.027456183070403
+          name: name
+          id: 0
+          org_name: org_name
+        success: true
+        total_count: 1.4658129805029452
+        has_more: true
+        next_token: next_token
+      properties:
+        success:
+          description: Whether the API request was successful.
+          type: boolean
+        data:
+          description: An array of requested items.
+          items:
+            $ref: '#/components/schemas/_ai_controls_groups_get_200_response_data_inner'
+          type: array
+        total_count:
+          description: Total number of items in the response.
+          type: number
+        next_token:
+          description: A token to retrieve the next page of items in the collection.
+          nullable: true
+          type: string
+        has_more:
+          description: Whether there are more items in the collection.
+          type: boolean
+      required:
+      - data
+      - has_more
+      - next_token
+      - success
+      - total_count
+      type: object
+    _ai_controls_agents_get_200_response_data_inner:
+      additionalProperties: false
+      description: A shared RetoolOS agent that usage limits can apply to.
+      example:
+        shared_ai_credits_usage: 6.027456183070403
+        owner_group_name: owner_group_name
+        name: name
+        id: id
+        org_name: org_name
+        owner_group_id: 0
+        byok_token_usage: 1.4658129805029452
+      properties:
+        id:
+          description: The ID of the RetoolOS agent.
+          type: string
+        name:
+          description: The name of the agent.
+          type: string
+        owner_group_id:
+          description: The ID of the group that owns the agent.
+          format: int64
+          type: integer
+        owner_group_name:
+          description: The name of the group that owns the agent.
+          type: string
+        org_name:
+          description: The name of the organization or space the agent belongs to.
+          type: string
+        shared_ai_credits_usage:
+          description: AI credits from the organization pool used by this agent in
+            the current cycle.
+          format: double
+          type: number
+        byok_token_usage:
+          description: Tokens used by this agent through customer-managed keys in
+            the current cycle.
+          format: double
+          type: number
+      required:
+      - byok_token_usage
+      - id
+      - name
+      - org_name
+      - owner_group_id
+      - owner_group_name
+      - shared_ai_credits_usage
+      type: object
+    _ai_controls_agents_get_200_response:
+      description: A paginated list of shared RetoolOS agents.
+      example:
+        data:
+        - shared_ai_credits_usage: 6.027456183070403
+          owner_group_name: owner_group_name
+          name: name
+          id: id
+          org_name: org_name
+          owner_group_id: 0
+          byok_token_usage: 1.4658129805029452
+        - shared_ai_credits_usage: 6.027456183070403
+          owner_group_name: owner_group_name
+          name: name
+          id: id
+          org_name: org_name
+          owner_group_id: 0
+          byok_token_usage: 1.4658129805029452
+        success: true
+        total_count: 5.962133916683182
+        has_more: true
+        next_token: next_token
+      properties:
+        success:
+          description: Whether the API request was successful.
+          type: boolean
+        data:
+          description: An array of requested items.
+          items:
+            $ref: '#/components/schemas/_ai_controls_agents_get_200_response_data_inner'
+          type: array
+        total_count:
+          description: Total number of items in the response.
+          type: number
+        next_token:
+          description: A token to retrieve the next page of items in the collection.
+          nullable: true
+          type: string
+        has_more:
+          description: Whether there are more items in the collection.
+          type: boolean
+      required:
+      - data
+      - has_more
+      - next_token
+      - success
+      - total_count
+      type: object
+    _ai_controls_ai_models_get_200_response_data_inner:
+      additionalProperties: false
+      description: An AI model that usage limits can apply to.
+      example:
+        usage_target: usage_target
+        shared_ai_credits_usage: 0.8008281904610115
+        allowed_for_managed_keys: true
+        model: model
+        provider_name: provider_name
+        byok_token_usage: 6.027456183070403
+      properties:
+        provider_name:
+          description: "The AI provider, such as openAI or anthropic."
+          type: string
+        model:
+          description: The model name.
+          type: string
+        usage_target:
+          description: The encoded usage target to pass as usage_target when creating
+            a limit.
+          type: string
+        allowed_for_managed_keys:
+          description: Whether the model can be used through Retool-managed keys.
+          type: boolean
+        shared_ai_credits_usage:
+          description: AI credits this model consumed through Retool-managed keys
+            in the current cycle.
+          format: double
+          type: number
+        byok_token_usage:
+          description: Tokens this model consumed through customer-managed keys in
+            the current cycle.
+          format: double
+          type: number
+      required:
+      - allowed_for_managed_keys
+      - byok_token_usage
+      - model
+      - provider_name
+      - shared_ai_credits_usage
+      - usage_target
+      type: object
+    _ai_controls_ai_models_get_200_response:
+      description: A paginated list of AI models.
+      example:
+        data:
+        - usage_target: usage_target
+          shared_ai_credits_usage: 0.8008281904610115
+          allowed_for_managed_keys: true
+          model: model
+          provider_name: provider_name
+          byok_token_usage: 6.027456183070403
+        - usage_target: usage_target
+          shared_ai_credits_usage: 0.8008281904610115
+          allowed_for_managed_keys: true
+          model: model
+          provider_name: provider_name
+          byok_token_usage: 6.027456183070403
+        success: true
+        total_count: 1.4658129805029452
+        has_more: true
+        next_token: next_token
+      properties:
+        success:
+          description: Whether the API request was successful.
+          type: boolean
+        data:
+          description: An array of requested items.
+          items:
+            $ref: '#/components/schemas/_ai_controls_ai_models_get_200_response_data_inner'
+          type: array
+        total_count:
+          description: Total number of items in the response.
+          type: number
+        next_token:
+          description: A token to retrieve the next page of items in the collection.
+          nullable: true
+          type: string
+        has_more:
+          description: Whether there are more items in the collection.
+          type: boolean
+      required:
+      - data
+      - has_more
+      - next_token
+      - success
+      - total_count
+      type: object
+    _ai_controls_usage_controls_get_200_response_data_inner:
+      additionalProperties: false
+      description: A usage control.
+      example:
+        subject_retoolos_agent_id: subject_retoolos_agent_id
+        usage_target: usage_target
+        subject_type: ORG_USER_MONTHLY_DEFAULT
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        subject_group_id: 0
+        threshold: 6.027456183070403
+        id: id
+        subject_org_sid: subject_org_sid
+        usage_target_type: AI_CREDITS_ALL_MODELS
+        subject_email: subject_email
+        control_type: AI_USAGE_NOTIFICATION
+      properties:
+        id:
+          description: The ID of the usage control.
+          type: string
+        control_type:
+          description: Whether the limit sends a notification or blocks usage.
+          enum:
+          - AI_USAGE_NOTIFICATION
+          - AI_USAGE_BLOCK
+          type: string
+        subject_type:
+          description: What the limit applies to.
+          enum:
+          - ORG_USER_MONTHLY_DEFAULT
+          - GROUP
+          - EMAIL
+          - ADMIN_ORG_AND_SPACES
+          - RETOOLOS_AGENT
+          type: string
+        subject_email:
+          description: The user email the limit applies to.
+          nullable: true
+          type: string
+        subject_group_id:
+          description: The group ID the limit applies to.
+          format: int64
+          nullable: true
+          type: integer
+        subject_org_sid:
+          description: The organization ID the limit applies to.
+          nullable: true
+          type: string
+        subject_retoolos_agent_id:
+          description: The RetoolOS agent ID the limit applies to.
+          nullable: true
+          type: string
+        usage_target_type:
+          description: Which AI spend the limit counts.
+          enum:
+          - AI_CREDITS_ALL_MODELS
+          - BYOK_ALL_MODELS
+          - AI_CREDITS_SPECIFIC_MODEL
+          - BYOK_SPECIFIC_MODEL
+          type: string
+        usage_target:
+          description: The encoded model target for per-model limits.
+          nullable: true
+          type: string
+        threshold:
+          description: The limit value in credits or tokens.
+          format: double
+          type: number
+        updated_at:
+          description: When the limit was last updated.
+          format: date-time
+          type: string
+      required:
+      - control_type
+      - id
+      - subject_email
+      - subject_group_id
+      - subject_org_sid
+      - subject_retoolos_agent_id
+      - subject_type
+      - threshold
+      - updated_at
+      - usage_target
+      - usage_target_type
+      type: object
+    _ai_controls_usage_controls_get_200_response:
+      description: "A paginated list of usage controls, newest first."
+      example:
+        data:
+        - subject_retoolos_agent_id: subject_retoolos_agent_id
+          usage_target: usage_target
+          subject_type: ORG_USER_MONTHLY_DEFAULT
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          subject_group_id: 0
+          threshold: 6.027456183070403
+          id: id
+          subject_org_sid: subject_org_sid
+          usage_target_type: AI_CREDITS_ALL_MODELS
+          subject_email: subject_email
+          control_type: AI_USAGE_NOTIFICATION
+        - subject_retoolos_agent_id: subject_retoolos_agent_id
+          usage_target: usage_target
+          subject_type: ORG_USER_MONTHLY_DEFAULT
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          subject_group_id: 0
+          threshold: 6.027456183070403
+          id: id
+          subject_org_sid: subject_org_sid
+          usage_target_type: AI_CREDITS_ALL_MODELS
+          subject_email: subject_email
+          control_type: AI_USAGE_NOTIFICATION
+        success: true
+        total_count: 1.4658129805029452
+        has_more: true
+        next_token: next_token
+      properties:
+        success:
+          description: Whether the API request was successful.
+          type: boolean
+        data:
+          description: An array of requested items.
+          items:
+            $ref: '#/components/schemas/_ai_controls_usage_controls_get_200_response_data_inner'
+          type: array
+        total_count:
+          description: Total number of items in the response.
+          type: number
+        next_token:
+          description: A token to retrieve the next page of items in the collection.
+          nullable: true
+          type: string
+        has_more:
+          description: Whether there are more items in the collection.
+          type: boolean
+      required:
+      - data
+      - has_more
+      - next_token
+      - success
+      - total_count
+      type: object
+    _ai_controls_usage_controls_post_request_controls_inner_oneOf:
+      additionalProperties: false
+      properties:
+        usage_control_id:
+          description: The ID of the usage control to update. Omit to create a control
+            or update the newest matching one.
+          format: uuid
+          nullable: true
+          type: string
+        control_type:
+          description: Whether the limit sends a notification or blocks usage.
+          enum:
+          - AI_USAGE_NOTIFICATION
+          - AI_USAGE_BLOCK
+          type: string
+        subject_type:
+          enum:
+          - EMAIL
+          type: string
+        subject_email:
+          description: The email address of the user.
+          minLength: 1
+          type: string
+        usage_target_type:
+          enum:
+          - AI_CREDITS_ALL_MODELS
+          - BYOK_ALL_MODELS
+          type: string
+        threshold:
+          description: The limit value. Set to null to remove the limit for this control
+            type.
+          format: double
+          minimum: 0
+          nullable: true
+          type: number
+      required:
+      - control_type
+      - subject_email
+      - subject_type
+      - threshold
+      - usage_target_type
+      type: object
+    _ai_controls_usage_controls_post_request_controls_inner_oneOf_1:
+      additionalProperties: false
+      properties:
+        usage_control_id:
+          description: The ID of the usage control to update. Omit to create a control
+            or update the newest matching one.
+          format: uuid
+          nullable: true
+          type: string
+        control_type:
+          description: Whether the limit sends a notification or blocks usage.
+          enum:
+          - AI_USAGE_NOTIFICATION
+          - AI_USAGE_BLOCK
+          type: string
+        subject_type:
+          enum:
+          - GROUP
+          type: string
+        subject_group_id:
+          description: The ID of the group.
+          format: int64
+          minimum: 1
+          type: integer
+        usage_target_type:
+          enum:
+          - AI_CREDITS_ALL_MODELS
+          - BYOK_ALL_MODELS
+          type: string
+        threshold:
+          description: The limit value. Set to null to remove the limit for this control
+            type.
+          format: double
+          minimum: 0
+          nullable: true
+          type: number
+      required:
+      - control_type
+      - subject_group_id
+      - subject_type
+      - threshold
+      - usage_target_type
+      type: object
+    _ai_controls_usage_controls_post_request_controls_inner_oneOf_2:
+      additionalProperties: false
+      properties:
+        usage_control_id:
+          description: The ID of the usage control to update. Omit to create a control
+            or update the newest matching one.
+          format: uuid
+          nullable: true
+          type: string
+        control_type:
+          description: Whether the limit sends a notification or blocks usage.
+          enum:
+          - AI_USAGE_NOTIFICATION
+          - AI_USAGE_BLOCK
+          type: string
+        subject_type:
+          enum:
+          - ORG_USER_MONTHLY_DEFAULT
+          type: string
+        subject_org_sid:
+          description: The ID of the admin organization or one of its spaces.
+          minLength: 1
+          type: string
+        usage_target_type:
+          enum:
+          - AI_CREDITS_ALL_MODELS
+          - BYOK_ALL_MODELS
+          type: string
+        threshold:
+          description: The limit value. Set to null to remove the limit for this control
+            type.
+          format: double
+          minimum: 0
+          nullable: true
+          type: number
+      required:
+      - control_type
+      - subject_org_sid
+      - subject_type
+      - threshold
+      - usage_target_type
+      type: object
+    _ai_controls_usage_controls_post_request_controls_inner_oneOf_3:
+      additionalProperties: false
+      properties:
+        usage_control_id:
+          description: The ID of the usage control to update. Omit to create a control
+            or update the newest matching one.
+          format: uuid
+          nullable: true
+          type: string
+        control_type:
+          description: Whether the limit sends a notification or blocks usage.
+          enum:
+          - AI_USAGE_NOTIFICATION
+          - AI_USAGE_BLOCK
+          type: string
+        subject_type:
+          enum:
+          - ADMIN_ORG_AND_SPACES
+          type: string
+        usage_target_type:
+          enum:
+          - AI_CREDITS_SPECIFIC_MODEL
+          - BYOK_SPECIFIC_MODEL
+          type: string
+        usage_target:
+          description: The encoded usage target of the model.
+          minLength: 1
+          type: string
+        threshold:
+          description: The limit value. Set to null to remove the limit for this control
+            type.
+          format: double
+          minimum: 0
+          nullable: true
+          type: number
+      required:
+      - control_type
+      - subject_type
+      - threshold
+      - usage_target
+      - usage_target_type
+      type: object
+    _ai_controls_usage_controls_post_request_controls_inner_oneOf_4:
+      additionalProperties: false
+      properties:
+        usage_control_id:
+          description: The ID of the usage control to update. Omit to create a control
+            or update the newest matching one.
+          format: uuid
+          nullable: true
+          type: string
+        control_type:
+          description: Whether the limit sends a notification or blocks usage.
+          enum:
+          - AI_USAGE_NOTIFICATION
+          - AI_USAGE_BLOCK
+          type: string
+        subject_type:
+          enum:
+          - RETOOLOS_AGENT
+          type: string
+        subject_retoolos_agent_id:
+          description: The ID of the RetoolOS agent.
+          format: uuid
+          type: string
+        usage_target_type:
+          enum:
+          - AI_CREDITS_ALL_MODELS
+          - BYOK_ALL_MODELS
+          type: string
+        threshold:
+          description: The limit value. Set to null to remove the limit for this control
+            type.
+          format: double
+          minimum: 0
+          nullable: true
+          type: number
+      required:
+      - control_type
+      - subject_retoolos_agent_id
+      - subject_type
+      - threshold
+      - usage_target_type
+      type: object
+    _ai_controls_usage_controls_post_request_controls_inner:
+      oneOf:
+      - $ref: '#/components/schemas/_ai_controls_usage_controls_post_request_controls_inner_oneOf'
+      - $ref: '#/components/schemas/_ai_controls_usage_controls_post_request_controls_inner_oneOf_1'
+      - $ref: '#/components/schemas/_ai_controls_usage_controls_post_request_controls_inner_oneOf_2'
+      - $ref: '#/components/schemas/_ai_controls_usage_controls_post_request_controls_inner_oneOf_3'
+      - $ref: '#/components/schemas/_ai_controls_usage_controls_post_request_controls_inner_oneOf_4'
+    _ai_controls_usage_controls_post_request:
+      additionalProperties: false
+      description: The usage controls to save.
+      properties:
+        controls:
+          description: "The usage controls to create, update, or remove in one transaction."
+          items:
+            $ref: '#/components/schemas/_ai_controls_usage_controls_post_request_controls_inner'
+          type: array
+      required:
+      - controls
+      type: object
+    _ai_controls_usage_controls_post_200_response_data_inner:
+      additionalProperties: false
+      description: The result of saving one usage control.
+      example:
+        subject_retoolos_agent_id: subject_retoolos_agent_id
+        subject_type: ORG_USER_MONTHLY_DEFAULT
+        usage_control_id: usage_control_id
+        subject_group_id: 0
+        threshold: 6.027456183070403
+        subject_org_sid: subject_org_sid
+        subject_email: subject_email
+        control_type: AI_USAGE_NOTIFICATION
+      properties:
+        usage_control_id:
+          description: "The ID of the saved control, if one remains."
+          nullable: true
+          type: string
+        control_type:
+          description: Whether the limit sends a notification or blocks usage.
+          enum:
+          - AI_USAGE_NOTIFICATION
+          - AI_USAGE_BLOCK
+          type: string
+        subject_type:
+          description: What the limit applies to.
+          enum:
+          - ORG_USER_MONTHLY_DEFAULT
+          - GROUP
+          - EMAIL
+          - ADMIN_ORG_AND_SPACES
+          - RETOOLOS_AGENT
+          type: string
+        subject_email:
+          description: The user email the limit applies to.
+          nullable: true
+          type: string
+        subject_group_id:
+          description: The group ID the limit applies to.
+          format: int64
+          nullable: true
+          type: integer
+        subject_org_sid:
+          description: The organization ID the limit applies to.
+          nullable: true
+          type: string
+        subject_retoolos_agent_id:
+          description: The RetoolOS agent ID the limit applies to.
+          nullable: true
+          type: string
+        threshold:
+          description: The saved limit value. Null when the limit was removed.
+          format: double
+          nullable: true
+          type: number
+      required:
+      - control_type
+      - subject_email
+      - subject_group_id
+      - subject_org_sid
+      - subject_retoolos_agent_id
+      - subject_type
+      - threshold
+      - usage_control_id
+      type: object
+    _ai_controls_usage_controls_post_200_response:
+      description: "The saved usage controls, in request order."
+      example:
+        data:
+        - subject_retoolos_agent_id: subject_retoolos_agent_id
+          subject_type: ORG_USER_MONTHLY_DEFAULT
+          usage_control_id: usage_control_id
+          subject_group_id: 0
+          threshold: 6.027456183070403
+          subject_org_sid: subject_org_sid
+          subject_email: subject_email
+          control_type: AI_USAGE_NOTIFICATION
+        - subject_retoolos_agent_id: subject_retoolos_agent_id
+          subject_type: ORG_USER_MONTHLY_DEFAULT
+          usage_control_id: usage_control_id
+          subject_group_id: 0
+          threshold: 6.027456183070403
+          subject_org_sid: subject_org_sid
+          subject_email: subject_email
+          control_type: AI_USAGE_NOTIFICATION
+        success: true
+      properties:
+        success:
+          description: Whether the API request was successful.
+          type: boolean
+        data:
+          description: An array of requested items.
+          items:
+            $ref: '#/components/schemas/_ai_controls_usage_controls_post_200_response_data_inner'
+          type: array
+      required:
+      - data
+      - success
+      type: object
+    _ai_controls_admin_org_get_200_response_data:
+      additionalProperties: false
+      example:
+        org_sid: org_sid
+        builder_monthly_allocation: 0.8008281904610115
+      properties:
+        org_sid:
+          description: The ID of the admin organization.
+          type: string
+        builder_monthly_allocation:
+          description: Monthly AI credits included per builder seat.
+          format: double
+          type: number
+      required:
+      - builder_monthly_allocation
+      - org_sid
+      type: object
+    _ai_controls_admin_org_get_200_response:
+      description: The admin organization AI credit allocation.
+      example:
+        data:
+          org_sid: org_sid
+          builder_monthly_allocation: 0.8008281904610115
+        success: true
+      properties:
+        success:
+          description: Whether the API request was successful.
+          type: boolean
+        data:
+          $ref: '#/components/schemas/_ai_controls_admin_org_get_200_response_data'
+      required:
+      - data
+      - success
+      type: object
+    _usage_ai_credits_get_200_response_data_inner:
+      additionalProperties: false
+      example:
+        additional_ai_credits_pool_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        app_name: app_name
+        user_email: user_email
+        user_id: user_id
+        credits: 0.8008281904610115
+        org_id: org_id
+        surface_area: Apps
+        credits_pool_source: org_pool
+        model: model
+        provider_name: provider_name
+        day: 2026-01-02
+        app_id: 6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b
+      properties:
+        day:
+          description: "The day the usage occurred, in YYYY-MM-DD format (UTC)"
+          example: 2026-01-02
+          type: string
+        org_id:
+          description: The id of the root organization the usage is attributed to
+          type: string
+        surface_area:
+          description: "The Retool surface area that originated the AI usage, as a\
+            \ human-readable label. Surfaces we do not yet have a label for are reported\
+            \ as \"Others\"."
+          example: Apps
+          type: string
+        model:
+          description: The name of the AI model that was used
+          type: string
+        provider_name:
+          description: The name of the AI provider that served the model
+          type: string
+        user_id:
+          description: The id of the user the usage is attributed to
+          nullable: true
+          type: string
+        user_email:
+          description: The email of the user the usage is attributed to
+          nullable: true
+          type: string
+        app_id:
+          description: The page UUID of the app this row is attributed to. Set only
+            when every usage record in the row belongs to the same app; otherwise
+            null.
+          example: 6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b
+          nullable: true
+          type: string
+        app_name:
+          description: The current name of the app this row is attributed to. Null
+            when the row has no single app attribution or the app was deleted.
+          nullable: true
+          type: string
+        credits:
+          description: The number of AI credits consumed on the given day
+          format: double
+          type: number
+        credits_pool_source:
+          description: The credit pool from which the credits were deducted
+          enum:
+          - org_pool
+          - builder_pool
+          - additional_ai_credits_pool
+          type: string
+        additional_ai_credits_pool_id:
+          description: The id of the additional AI credits pack. This is non-null
+            only when credits_pool_source is additional_ai_credits_pool.
+          format: uuid
+          nullable: true
+          type: string
+      required:
+      - additional_ai_credits_pool_id
+      - app_id
+      - app_name
+      - credits
+      - credits_pool_source
+      - day
+      - model
+      - org_id
+      - provider_name
+      - surface_area
+      - user_email
+      - user_id
+      type: object
+    _usage_ai_credits_get_200_response:
+      description: "A time series of AI credit usage, broken down by day, root organization,\
+        \ model, provider, user, and credit pool. Rows include `app_id` and `app_name`\
+        \ when every usage record in the row belongs to one app."
+      example:
+        data:
+        - additional_ai_credits_pool_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          app_name: app_name
+          user_email: user_email
+          user_id: user_id
+          credits: 0.8008281904610115
+          org_id: org_id
+          surface_area: Apps
+          credits_pool_source: org_pool
+          model: model
+          provider_name: provider_name
+          day: 2026-01-02
+          app_id: 6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b
+        - additional_ai_credits_pool_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          app_name: app_name
+          user_email: user_email
+          user_id: user_id
+          credits: 0.8008281904610115
+          org_id: org_id
+          surface_area: Apps
+          credits_pool_source: org_pool
+          model: model
+          provider_name: provider_name
+          day: 2026-01-02
+          app_id: 6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b
+        success: true
+        total_count: 6.027456183070403
+        has_more: true
+        next_token: next_token
+      properties:
+        success:
+          description: Whether the API request was successful.
+          type: boolean
+        data:
+          description: An array of requested items.
+          items:
+            $ref: '#/components/schemas/_usage_ai_credits_get_200_response_data_inner'
+          type: array
+        total_count:
+          description: Total number of items in the response.
+          type: number
+        next_token:
+          description: A token to retrieve the next page of items in the collection.
+          nullable: true
+          type: string
+        has_more:
+          description: Whether there are more items in the collection.
+          type: boolean
+      required:
+      - data
+      - has_more
+      - next_token
+      - success
+      - total_count
+      type: object
+    _usage_ai_tokens_byok_get_200_response_data_inner:
+      additionalProperties: false
+      example:
+        user_email: user_email
+        cache_read_tokens: 1.4658129805029452
+        input_tokens: 0.8008281904610115
+        resource_display_name: resource_display_name
+        cache_write_tokens: 5.962133916683182
+        app_name: app_name
+        user_id: user_id
+        org_id: org_id
+        surface_area: Apps
+        resource_id: 5
+        model: model
+        output_tokens: 6.027456183070403
+        provider_name: provider_name
+        day: 2026-01-02
+        app_id: 6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b
+      properties:
+        day:
+          description: "The day the usage occurred, in YYYY-MM-DD format (UTC)"
+          example: 2026-01-02
+          type: string
+        org_id:
+          description: The id of the organization the usage is attributed to
+          type: string
+        surface_area:
+          description: "The Retool surface area that originated the AI usage, as a\
+            \ human-readable label. Surfaces we do not yet have a label for are reported\
+            \ as \"Others\"."
+          example: Apps
+          type: string
+        model:
+          description: The name of the AI model that was used
+          type: string
+        provider_name:
+          description: The name of the AI provider that served the model
+          type: string
+        input_tokens:
+          description: The number of input tokens consumed on the given day
+          format: double
+          type: number
+        output_tokens:
+          description: The number of output tokens produced on the given day
+          format: double
+          type: number
+        cache_read_tokens:
+          description: The number of tokens read from the provider prompt cache on
+            the given day
+          format: double
+          type: number
+        cache_write_tokens:
+          description: The number of tokens written to the provider prompt cache on
+            the given day
+          format: double
+          type: number
+        user_id:
+          description: The id of the user the usage is attributed to
+          nullable: true
+          type: string
+        user_email:
+          description: The email of the user the usage is attributed to
+          nullable: true
+          type: string
+        app_id:
+          description: The page UUID of the app this row is attributed to. Set only
+            when every usage record in the row belongs to the same app; otherwise
+            null.
+          example: 6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b
+          nullable: true
+          type: string
+        app_name:
+          description: The current name of the app this row is attributed to. Null
+            when the row has no single app attribution or the app was deleted.
+          nullable: true
+          type: string
+        resource_id:
+          description: The id of the AI resource used to serve the request
+          format: int64
+          nullable: true
+          type: integer
+        resource_display_name:
+          description: The display name of the AI resource used to serve the request
+          nullable: true
+          type: string
+      required:
+      - app_id
+      - app_name
+      - cache_read_tokens
+      - cache_write_tokens
+      - day
+      - input_tokens
+      - model
+      - org_id
+      - output_tokens
+      - provider_name
+      - resource_display_name
+      - resource_id
+      - surface_area
+      - user_email
+      - user_id
+      type: object
+    _usage_ai_tokens_byok_get_200_response:
+      description: "A time series of BYOK (bring-your-own-key) AI token usage, broken\
+        \ down by day, org, model, provider, user, and resource. Rows include `app_id`\
+        \ and `app_name` when every usage record in the row belongs to one app."
+      example:
+        data:
+        - user_email: user_email
+          cache_read_tokens: 1.4658129805029452
+          input_tokens: 0.8008281904610115
+          resource_display_name: resource_display_name
+          cache_write_tokens: 5.962133916683182
+          app_name: app_name
+          user_id: user_id
+          org_id: org_id
+          surface_area: Apps
+          resource_id: 5
+          model: model
+          output_tokens: 6.027456183070403
+          provider_name: provider_name
+          day: 2026-01-02
+          app_id: 6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b
+        - user_email: user_email
+          cache_read_tokens: 1.4658129805029452
+          input_tokens: 0.8008281904610115
+          resource_display_name: resource_display_name
+          cache_write_tokens: 5.962133916683182
+          app_name: app_name
+          user_id: user_id
+          org_id: org_id
+          surface_area: Apps
+          resource_id: 5
+          model: model
+          output_tokens: 6.027456183070403
+          provider_name: provider_name
+          day: 2026-01-02
+          app_id: 6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b
+        success: true
+        total_count: 2.3021358869347655
+        has_more: true
+        next_token: next_token
+      properties:
+        success:
+          description: Whether the API request was successful.
+          type: boolean
+        data:
+          description: An array of requested items.
+          items:
+            $ref: '#/components/schemas/_usage_ai_tokens_byok_get_200_response_data_inner'
+          type: array
+        total_count:
+          description: Total number of items in the response.
+          type: number
+        next_token:
+          description: A token to retrieve the next page of items in the collection.
+          nullable: true
+          type: string
+        has_more:
+          description: Whether there are more items in the collection.
+          type: boolean
+      required:
+      - data
+      - has_more
+      - next_token
+      - success
+      - total_count
       type: object
   securitySchemes:
     BearerAuth:

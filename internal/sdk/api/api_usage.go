@@ -22,6 +22,296 @@ import (
 // UsageAPIService UsageAPI service
 type UsageAPIService service
 
+type ApiUsageAiCreditsGetRequest struct {
+	ctx context.Context
+	ApiService *UsageAPIService
+	startDate *string
+	orgIds *string
+	endDate *string
+	limit *int32
+	nextToken *string
+}
+
+func (r ApiUsageAiCreditsGetRequest) StartDate(startDate string) ApiUsageAiCreditsGetRequest {
+	r.startDate = &startDate
+	return r
+}
+
+func (r ApiUsageAiCreditsGetRequest) OrgIds(orgIds string) ApiUsageAiCreditsGetRequest {
+	r.orgIds = &orgIds
+	return r
+}
+
+func (r ApiUsageAiCreditsGetRequest) EndDate(endDate string) ApiUsageAiCreditsGetRequest {
+	r.endDate = &endDate
+	return r
+}
+
+func (r ApiUsageAiCreditsGetRequest) Limit(limit int32) ApiUsageAiCreditsGetRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiUsageAiCreditsGetRequest) NextToken(nextToken string) ApiUsageAiCreditsGetRequest {
+	r.nextToken = &nextToken
+	return r
+}
+
+func (r ApiUsageAiCreditsGetRequest) Execute() (*UsageAiCreditsGet200Response, *http.Response, error) {
+	return r.ApiService.UsageAiCreditsGetExecute(r)
+}
+
+/*
+UsageAiCreditsGet Get AI credit usage
+
+Returns a daily time series of AI credits consumed through Retool-managed AI providers, broken down by day, root organization, model, provider, user, and credit pool. Rows include `app_id` and `app_name` when every usage record in the row belongs to one app. Results are paginated with a default limit of 50 and support the `limit` and `next_token` query parameters. The API token must have exactly one `usage` scope.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiUsageAiCreditsGetRequest
+*/
+func (a *UsageAPIService) UsageAiCreditsGet(ctx context.Context) ApiUsageAiCreditsGetRequest {
+	return ApiUsageAiCreditsGetRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return UsageAiCreditsGet200Response
+func (a *UsageAPIService) UsageAiCreditsGetExecute(r ApiUsageAiCreditsGetRequest) (*UsageAiCreditsGet200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UsageAiCreditsGet200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsageAPIService.UsageAiCreditsGet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/usage/ai_credits"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.startDate == nil {
+		return localVarReturnValue, nil, reportError("startDate is required and must be specified")
+	}
+
+	if r.orgIds != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "org_ids", r.orgIds, "")
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start_date", r.startDate, "")
+	if r.endDate != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "end_date", r.endDate, "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "")
+	}
+	if r.nextToken != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "next_token", r.nextToken, "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUsageAiTokensByokGetRequest struct {
+	ctx context.Context
+	ApiService *UsageAPIService
+	startDate *string
+	orgIds *string
+	endDate *string
+	limit *int32
+	nextToken *string
+}
+
+func (r ApiUsageAiTokensByokGetRequest) StartDate(startDate string) ApiUsageAiTokensByokGetRequest {
+	r.startDate = &startDate
+	return r
+}
+
+func (r ApiUsageAiTokensByokGetRequest) OrgIds(orgIds string) ApiUsageAiTokensByokGetRequest {
+	r.orgIds = &orgIds
+	return r
+}
+
+func (r ApiUsageAiTokensByokGetRequest) EndDate(endDate string) ApiUsageAiTokensByokGetRequest {
+	r.endDate = &endDate
+	return r
+}
+
+func (r ApiUsageAiTokensByokGetRequest) Limit(limit int32) ApiUsageAiTokensByokGetRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiUsageAiTokensByokGetRequest) NextToken(nextToken string) ApiUsageAiTokensByokGetRequest {
+	r.nextToken = &nextToken
+	return r
+}
+
+func (r ApiUsageAiTokensByokGetRequest) Execute() (*UsageAiTokensByokGet200Response, *http.Response, error) {
+	return r.ApiService.UsageAiTokensByokGetExecute(r)
+}
+
+/*
+UsageAiTokensByokGet Get BYOK AI token usage
+
+Returns a daily time series of AI tokens consumed through customer-provided provider keys, broken down by day, root organization, model, provider, and user. Rows include `app_id` and `app_name` when every usage record in the row belongs to one app. Results are paginated with a default limit of 50 and support the `limit` and `next_token` query parameters. The API token must have exactly one `usage` scope.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiUsageAiTokensByokGetRequest
+*/
+func (a *UsageAPIService) UsageAiTokensByokGet(ctx context.Context) ApiUsageAiTokensByokGetRequest {
+	return ApiUsageAiTokensByokGetRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return UsageAiTokensByokGet200Response
+func (a *UsageAPIService) UsageAiTokensByokGetExecute(r ApiUsageAiTokensByokGetRequest) (*UsageAiTokensByokGet200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UsageAiTokensByokGet200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsageAPIService.UsageAiTokensByokGet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/usage/ai_tokens/byok"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.startDate == nil {
+		return localVarReturnValue, nil, reportError("startDate is required and must be specified")
+	}
+
+	if r.orgIds != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "org_ids", r.orgIds, "")
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start_date", r.startDate, "")
+	if r.endDate != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "end_date", r.endDate, "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "")
+	}
+	if r.nextToken != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "next_token", r.nextToken, "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiUsageAppDetailsGetRequest struct {
 	ctx context.Context
 	ApiService *UsageAPIService

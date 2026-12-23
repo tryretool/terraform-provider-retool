@@ -38028,6 +38028,1545 @@
           }
         }
       }
+    },
+    "/ai_controls/users": {
+      "get": {
+        "summary": "List AI control users",
+        "description": "Returns the users in the admin organization and its spaces, with their AI credit and token usage for the current cycle and the groups they belong to. Requires the `ai_controls:read` or `ai_controls:write` scope.",
+        "tags": [
+          "AI Controls"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Enterprise"
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Maximum number of items to return per page. Defaults to 50. Valid range: 1-100.",
+              "example": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cursor token for retrieving the next page of results. Obtained from the next_token field of a previous paginated response. Only valid when the limit parameter is also provided.",
+              "example": "eyJsYXN0SWQiOjEyM30..."
+            },
+            "required": false,
+            "name": "next_token",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paginated list of users.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Whether the API request was successful."
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "description": "The email address of the user."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "The name of the user."
+                          },
+                          "group_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "description": "The IDs of the groups the user belongs to."
+                          },
+                          "shared_ai_credits_usage": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "AI credits from the organization pool used by this user in the current cycle."
+                          },
+                          "byok_token_usage": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "Tokens used by this user through customer-managed keys in the current cycle."
+                          }
+                        },
+                        "required": [
+                          "email",
+                          "name",
+                          "group_ids",
+                          "shared_ai_credits_usage",
+                          "byok_token_usage"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A user that usage limits can apply to."
+                      },
+                      "description": "An array of requested items."
+                    },
+                    "total_count": {
+                      "type": "number",
+                      "description": "Total number of items in the response."
+                    },
+                    "next_token": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "A token to retrieve the next page of items in the collection."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether there are more items in the collection."
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "total_count",
+                    "next_token",
+                    "has_more"
+                  ],
+                  "description": "A paginated list of users."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai_controls/groups": {
+      "get": {
+        "summary": "List AI control groups",
+        "description": "Returns the groups in the admin organization and its spaces, with their user counts. Requires the `ai_controls:read` or `ai_controls:write` scope.",
+        "tags": [
+          "AI Controls"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Enterprise"
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Maximum number of items to return per page. Defaults to 50. Valid range: 1-100.",
+              "example": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cursor token for retrieving the next page of results. Obtained from the next_token field of a previous paginated response. Only valid when the limit parameter is also provided.",
+              "example": "eyJsYXN0SWQiOjEyM30..."
+            },
+            "required": false,
+            "name": "next_token",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paginated list of groups.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Whether the API request was successful."
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "format": "int64",
+                            "description": "The ID of the group."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "The name of the group."
+                          },
+                          "user_count": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "The number of users in the group."
+                          },
+                          "org_name": {
+                            "type": "string",
+                            "description": "The name of the organization or space the group belongs to."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "user_count",
+                          "org_name"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A group that usage limits can apply to."
+                      },
+                      "description": "An array of requested items."
+                    },
+                    "total_count": {
+                      "type": "number",
+                      "description": "Total number of items in the response."
+                    },
+                    "next_token": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "A token to retrieve the next page of items in the collection."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether there are more items in the collection."
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "total_count",
+                    "next_token",
+                    "has_more"
+                  ],
+                  "description": "A paginated list of groups."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai_controls/agents": {
+      "get": {
+        "summary": "List AI control agents",
+        "description": "Returns the shared (group-owned) RetoolOS agents in the admin organization and its spaces, with their AI credit and token usage for the current cycle and their owning group. Requires the `ai_controls:read` or `ai_controls:write` scope.",
+        "tags": [
+          "AI Controls"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Enterprise"
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Maximum number of items to return per page. Defaults to 50. Valid range: 1-100.",
+              "example": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cursor token for retrieving the next page of results. Obtained from the next_token field of a previous paginated response. Only valid when the limit parameter is also provided.",
+              "example": "eyJsYXN0SWQiOjEyM30..."
+            },
+            "required": false,
+            "name": "next_token",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paginated list of shared RetoolOS agents.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Whether the API request was successful."
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "The ID of the RetoolOS agent."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "The name of the agent."
+                          },
+                          "owner_group_id": {
+                            "type": "integer",
+                            "format": "int64",
+                            "description": "The ID of the group that owns the agent."
+                          },
+                          "owner_group_name": {
+                            "type": "string",
+                            "description": "The name of the group that owns the agent."
+                          },
+                          "org_name": {
+                            "type": "string",
+                            "description": "The name of the organization or space the agent belongs to."
+                          },
+                          "shared_ai_credits_usage": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "AI credits from the organization pool used by this agent in the current cycle."
+                          },
+                          "byok_token_usage": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "Tokens used by this agent through customer-managed keys in the current cycle."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "owner_group_id",
+                          "owner_group_name",
+                          "org_name",
+                          "shared_ai_credits_usage",
+                          "byok_token_usage"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A shared RetoolOS agent that usage limits can apply to."
+                      },
+                      "description": "An array of requested items."
+                    },
+                    "total_count": {
+                      "type": "number",
+                      "description": "Total number of items in the response."
+                    },
+                    "next_token": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "A token to retrieve the next page of items in the collection."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether there are more items in the collection."
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "total_count",
+                    "next_token",
+                    "has_more"
+                  ],
+                  "description": "A paginated list of shared RetoolOS agents."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai_controls/ai_models": {
+      "get": {
+        "summary": "List AI control models",
+        "description": "Returns the AI models that usage limits can apply to, with their usage for the current cycle and the encoded `usage_target` to pass when creating a per-model limit. Requires the `ai_controls:read` or `ai_controls:write` scope.",
+        "tags": [
+          "AI Controls"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Enterprise"
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Maximum number of items to return per page. Defaults to 50. Valid range: 1-100.",
+              "example": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cursor token for retrieving the next page of results. Obtained from the next_token field of a previous paginated response. Only valid when the limit parameter is also provided.",
+              "example": "eyJsYXN0SWQiOjEyM30..."
+            },
+            "required": false,
+            "name": "next_token",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paginated list of AI models.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Whether the API request was successful."
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "provider_name": {
+                            "type": "string",
+                            "description": "The AI provider, such as openAI or anthropic."
+                          },
+                          "model": {
+                            "type": "string",
+                            "description": "The model name."
+                          },
+                          "usage_target": {
+                            "type": "string",
+                            "description": "The encoded usage target to pass as usage_target when creating a limit."
+                          },
+                          "allowed_for_managed_keys": {
+                            "type": "boolean",
+                            "description": "Whether the model can be used through Retool-managed keys."
+                          },
+                          "shared_ai_credits_usage": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "AI credits this model consumed through Retool-managed keys in the current cycle."
+                          },
+                          "byok_token_usage": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "Tokens this model consumed through customer-managed keys in the current cycle."
+                          }
+                        },
+                        "required": [
+                          "provider_name",
+                          "model",
+                          "usage_target",
+                          "allowed_for_managed_keys",
+                          "shared_ai_credits_usage",
+                          "byok_token_usage"
+                        ],
+                        "additionalProperties": false,
+                        "description": "An AI model that usage limits can apply to."
+                      },
+                      "description": "An array of requested items."
+                    },
+                    "total_count": {
+                      "type": "number",
+                      "description": "Total number of items in the response."
+                    },
+                    "next_token": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "A token to retrieve the next page of items in the collection."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether there are more items in the collection."
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "total_count",
+                    "next_token",
+                    "has_more"
+                  ],
+                  "description": "A paginated list of AI models."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai_controls/usage_controls": {
+      "get": {
+        "summary": "List AI usage controls",
+        "description": "Returns the usage limits configured on the admin organization, newest first. Requires the `ai_controls:read` or `ai_controls:write` scope.",
+        "tags": [
+          "AI Controls"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Enterprise"
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Maximum number of items to return per page. Defaults to 50. Valid range: 1-100.",
+              "example": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cursor token for retrieving the next page of results. Obtained from the next_token field of a previous paginated response. Only valid when the limit parameter is also provided.",
+              "example": "eyJsYXN0SWQiOjEyM30..."
+            },
+            "required": false,
+            "name": "next_token",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paginated list of usage controls.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Whether the API request was successful."
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "The ID of the usage control."
+                          },
+                          "control_type": {
+                            "type": "string",
+                            "enum": [
+                              "AI_USAGE_NOTIFICATION",
+                              "AI_USAGE_BLOCK"
+                            ],
+                            "description": "Whether the limit sends a notification or blocks usage."
+                          },
+                          "subject_type": {
+                            "type": "string",
+                            "enum": [
+                              "ORG_USER_MONTHLY_DEFAULT",
+                              "GROUP",
+                              "EMAIL",
+                              "ADMIN_ORG_AND_SPACES",
+                              "RETOOLOS_AGENT"
+                            ],
+                            "description": "What the limit applies to."
+                          },
+                          "subject_email": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The user email the limit applies to."
+                          },
+                          "subject_group_id": {
+                            "type": "integer",
+                            "format": "int64",
+                            "nullable": true,
+                            "description": "The group ID the limit applies to."
+                          },
+                          "subject_org_sid": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The organization ID the limit applies to."
+                          },
+                          "subject_retoolos_agent_id": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The RetoolOS agent ID the limit applies to."
+                          },
+                          "usage_target_type": {
+                            "type": "string",
+                            "enum": [
+                              "AI_CREDITS_ALL_MODELS",
+                              "BYOK_ALL_MODELS",
+                              "AI_CREDITS_SPECIFIC_MODEL",
+                              "BYOK_SPECIFIC_MODEL"
+                            ],
+                            "description": "Which AI spend the limit counts."
+                          },
+                          "usage_target": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The encoded model target for per-model limits."
+                          },
+                          "threshold": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "The limit value in credits or tokens."
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "When the limit was last updated."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "control_type",
+                          "subject_type",
+                          "subject_email",
+                          "subject_group_id",
+                          "subject_org_sid",
+                          "subject_retoolos_agent_id",
+                          "usage_target_type",
+                          "usage_target",
+                          "threshold",
+                          "updated_at"
+                        ],
+                        "additionalProperties": false,
+                        "description": "A usage control."
+                      },
+                      "description": "An array of requested items."
+                    },
+                    "total_count": {
+                      "type": "number",
+                      "description": "Total number of items in the response."
+                    },
+                    "next_token": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "A token to retrieve the next page of items in the collection."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether there are more items in the collection."
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "total_count",
+                    "next_token",
+                    "has_more"
+                  ],
+                  "description": "A paginated list of usage controls, newest first."
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Save AI usage controls",
+        "description": "Creates, updates, or removes usage limits for users, groups, RetoolOS agents, organizations, or specific models. Saving a control with a null threshold removes that limit. The controls in a request are saved in one transaction. Requires the `ai_controls:write` scope.",
+        "tags": [
+          "AI Controls"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Enterprise"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "controls": {
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "usage_control_id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "nullable": true,
+                              "description": "The ID of the usage control to update. Omit to create a control or update the newest matching one."
+                            },
+                            "control_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_USAGE_NOTIFICATION",
+                                "AI_USAGE_BLOCK"
+                              ],
+                              "description": "Whether the limit sends a notification or blocks usage."
+                            },
+                            "subject_type": {
+                              "type": "string",
+                              "enum": [
+                                "EMAIL"
+                              ]
+                            },
+                            "subject_email": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "The email address of the user."
+                            },
+                            "usage_target_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_CREDITS_ALL_MODELS",
+                                "BYOK_ALL_MODELS"
+                              ]
+                            },
+                            "threshold": {
+                              "type": "number",
+                              "minimum": 0,
+                              "format": "double",
+                              "nullable": true,
+                              "description": "The limit value. Set to null to remove the limit for this control type."
+                            }
+                          },
+                          "required": [
+                            "control_type",
+                            "subject_type",
+                            "subject_email",
+                            "usage_target_type",
+                            "threshold"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "usage_control_id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "nullable": true,
+                              "description": "The ID of the usage control to update. Omit to create a control or update the newest matching one."
+                            },
+                            "control_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_USAGE_NOTIFICATION",
+                                "AI_USAGE_BLOCK"
+                              ],
+                              "description": "Whether the limit sends a notification or blocks usage."
+                            },
+                            "subject_type": {
+                              "type": "string",
+                              "enum": [
+                                "GROUP"
+                              ]
+                            },
+                            "subject_group_id": {
+                              "type": "integer",
+                              "format": "int64",
+                              "minimum": 1,
+                              "description": "The ID of the group."
+                            },
+                            "usage_target_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_CREDITS_ALL_MODELS",
+                                "BYOK_ALL_MODELS"
+                              ]
+                            },
+                            "threshold": {
+                              "type": "number",
+                              "minimum": 0,
+                              "format": "double",
+                              "nullable": true,
+                              "description": "The limit value. Set to null to remove the limit for this control type."
+                            }
+                          },
+                          "required": [
+                            "control_type",
+                            "subject_type",
+                            "subject_group_id",
+                            "usage_target_type",
+                            "threshold"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "usage_control_id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "nullable": true,
+                              "description": "The ID of the usage control to update. Omit to create a control or update the newest matching one."
+                            },
+                            "control_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_USAGE_NOTIFICATION",
+                                "AI_USAGE_BLOCK"
+                              ],
+                              "description": "Whether the limit sends a notification or blocks usage."
+                            },
+                            "subject_type": {
+                              "type": "string",
+                              "enum": [
+                                "ORG_USER_MONTHLY_DEFAULT"
+                              ]
+                            },
+                            "subject_org_sid": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "The ID of the admin organization or one of its spaces."
+                            },
+                            "usage_target_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_CREDITS_ALL_MODELS",
+                                "BYOK_ALL_MODELS"
+                              ]
+                            },
+                            "threshold": {
+                              "type": "number",
+                              "minimum": 0,
+                              "format": "double",
+                              "nullable": true,
+                              "description": "The limit value. Set to null to remove the limit for this control type."
+                            }
+                          },
+                          "required": [
+                            "control_type",
+                            "subject_type",
+                            "subject_org_sid",
+                            "usage_target_type",
+                            "threshold"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "usage_control_id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "nullable": true,
+                              "description": "The ID of the usage control to update. Omit to create a control or update the newest matching one."
+                            },
+                            "control_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_USAGE_NOTIFICATION",
+                                "AI_USAGE_BLOCK"
+                              ],
+                              "description": "Whether the limit sends a notification or blocks usage."
+                            },
+                            "subject_type": {
+                              "type": "string",
+                              "enum": [
+                                "ADMIN_ORG_AND_SPACES"
+                              ]
+                            },
+                            "usage_target_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_CREDITS_SPECIFIC_MODEL",
+                                "BYOK_SPECIFIC_MODEL"
+                              ]
+                            },
+                            "usage_target": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "The encoded usage target of the model."
+                            },
+                            "threshold": {
+                              "type": "number",
+                              "minimum": 0,
+                              "format": "double",
+                              "nullable": true,
+                              "description": "The limit value. Set to null to remove the limit for this control type."
+                            }
+                          },
+                          "required": [
+                            "control_type",
+                            "subject_type",
+                            "usage_target_type",
+                            "usage_target",
+                            "threshold"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "usage_control_id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "nullable": true,
+                              "description": "The ID of the usage control to update. Omit to create a control or update the newest matching one."
+                            },
+                            "control_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_USAGE_NOTIFICATION",
+                                "AI_USAGE_BLOCK"
+                              ],
+                              "description": "Whether the limit sends a notification or blocks usage."
+                            },
+                            "subject_type": {
+                              "type": "string",
+                              "enum": [
+                                "RETOOLOS_AGENT"
+                              ]
+                            },
+                            "subject_retoolos_agent_id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "description": "The ID of the RetoolOS agent."
+                            },
+                            "usage_target_type": {
+                              "type": "string",
+                              "enum": [
+                                "AI_CREDITS_ALL_MODELS",
+                                "BYOK_ALL_MODELS"
+                              ]
+                            },
+                            "threshold": {
+                              "type": "number",
+                              "minimum": 0,
+                              "format": "double",
+                              "nullable": true,
+                              "description": "The limit value. Set to null to remove the limit for this control type."
+                            }
+                          },
+                          "required": [
+                            "control_type",
+                            "subject_type",
+                            "subject_retoolos_agent_id",
+                            "usage_target_type",
+                            "threshold"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "description": "The usage controls to create, update, or remove in one transaction."
+                  }
+                },
+                "required": [
+                  "controls"
+                ],
+                "additionalProperties": false,
+                "description": "The usage controls to save."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The saved usage controls, in request order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Whether the API request was successful."
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "usage_control_id": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The ID of the saved control, if one remains."
+                          },
+                          "control_type": {
+                            "type": "string",
+                            "enum": [
+                              "AI_USAGE_NOTIFICATION",
+                              "AI_USAGE_BLOCK"
+                            ],
+                            "description": "Whether the limit sends a notification or blocks usage."
+                          },
+                          "subject_type": {
+                            "type": "string",
+                            "enum": [
+                              "ORG_USER_MONTHLY_DEFAULT",
+                              "GROUP",
+                              "EMAIL",
+                              "ADMIN_ORG_AND_SPACES",
+                              "RETOOLOS_AGENT"
+                            ],
+                            "description": "What the limit applies to."
+                          },
+                          "subject_email": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The user email the limit applies to."
+                          },
+                          "subject_group_id": {
+                            "type": "integer",
+                            "format": "int64",
+                            "nullable": true,
+                            "description": "The group ID the limit applies to."
+                          },
+                          "subject_org_sid": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The organization ID the limit applies to."
+                          },
+                          "subject_retoolos_agent_id": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The RetoolOS agent ID the limit applies to."
+                          },
+                          "threshold": {
+                            "type": "number",
+                            "format": "double",
+                            "nullable": true,
+                            "description": "The saved limit value. Null when the limit was removed."
+                          }
+                        },
+                        "required": [
+                          "usage_control_id",
+                          "control_type",
+                          "subject_type",
+                          "subject_email",
+                          "subject_group_id",
+                          "subject_org_sid",
+                          "subject_retoolos_agent_id",
+                          "threshold"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The result of saving one usage control."
+                      },
+                      "description": "An array of requested items."
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "description": "The saved usage controls, in request order."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai_controls/admin_org": {
+      "get": {
+        "summary": "Get the AI control admin organization",
+        "description": "Returns the admin organization ID and the monthly AI credits included per builder seat. Requires the `ai_controls:read` or `ai_controls:write` scope.",
+        "tags": [
+          "AI Controls"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Enterprise"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The admin organization AI credit allocation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Whether the API request was successful."
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "org_sid": {
+                          "type": "string",
+                          "description": "The ID of the admin organization."
+                        },
+                        "builder_monthly_allocation": {
+                          "type": "number",
+                          "format": "double",
+                          "description": "Monthly AI credits included per builder seat."
+                        }
+                      },
+                      "required": [
+                        "org_sid",
+                        "builder_monthly_allocation"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "description": "The admin organization AI credit allocation."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usage/ai_credits": {
+      "get": {
+        "summary": "Get AI credit usage",
+        "description": "Returns a daily time series of AI credits consumed through Retool-managed AI providers, broken down by day, root organization, model, provider, user, and credit pool. Rows include `app_id` and `app_name` when every usage record in the row belongs to one app. Results are paginated with a default limit of 50 and support the `limit` and `next_token` query parameters. The API token must have exactly one `usage` scope.",
+        "tags": [
+          "Usage"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Enterprise"
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A comma separated list of org ids to retrieve usage data for",
+              "example": "org_id1,org_id2"
+            },
+            "required": false,
+            "name": "org_ids",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "The start date of the date range",
+              "example": "2024-01-15"
+            },
+            "required": true,
+            "name": "start_date",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "The end date of the date range. If not specified, then minimum(start_date + 30 days, today - 1) is used.",
+              "example": "2024-01-30"
+            },
+            "required": false,
+            "name": "end_date",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Maximum number of items to return per page. Defaults to 50. Valid range: 1-100.",
+              "example": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cursor token for retrieving the next page of results. Obtained from the next_token field of a previous response.",
+              "example": "eyJ2ZXJzaW9uIjoxLCJkYXkiOiIyMDI2LTAxLTAyIn0..."
+            },
+            "required": false,
+            "name": "next_token",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The AI credit usage rows for the selected root organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Whether the API request was successful."
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "day": {
+                            "type": "string",
+                            "description": "The day the usage occurred, in YYYY-MM-DD format (UTC)",
+                            "example": "2026-01-02"
+                          },
+                          "org_id": {
+                            "type": "string",
+                            "description": "The id of the root organization the usage is attributed to"
+                          },
+                          "surface_area": {
+                            "type": "string",
+                            "description": "The Retool surface area that originated the AI usage, as a human-readable label. Surfaces we do not yet have a label for are reported as \"Others\".",
+                            "example": "Apps"
+                          },
+                          "model": {
+                            "type": "string",
+                            "description": "The name of the AI model that was used"
+                          },
+                          "provider_name": {
+                            "type": "string",
+                            "description": "The name of the AI provider that served the model"
+                          },
+                          "user_id": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The id of the user the usage is attributed to"
+                          },
+                          "user_email": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The email of the user the usage is attributed to"
+                          },
+                          "app_id": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The page UUID of the app this row is attributed to. Set only when every usage record in the row belongs to the same app; otherwise null.",
+                            "example": "6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b"
+                          },
+                          "app_name": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The current name of the app this row is attributed to. Null when the row has no single app attribution or the app was deleted."
+                          },
+                          "credits": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "The number of AI credits consumed on the given day"
+                          },
+                          "credits_pool_source": {
+                            "type": "string",
+                            "enum": [
+                              "org_pool",
+                              "builder_pool",
+                              "additional_ai_credits_pool"
+                            ],
+                            "description": "The credit pool from which the credits were deducted"
+                          },
+                          "additional_ai_credits_pool_id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "nullable": true,
+                            "description": "The id of the additional AI credits pack. This is non-null only when credits_pool_source is additional_ai_credits_pool."
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "org_id",
+                          "surface_area",
+                          "model",
+                          "provider_name",
+                          "user_id",
+                          "user_email",
+                          "app_id",
+                          "app_name",
+                          "credits",
+                          "credits_pool_source",
+                          "additional_ai_credits_pool_id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "An array of requested items."
+                    },
+                    "total_count": {
+                      "type": "number",
+                      "description": "Total number of items in the response."
+                    },
+                    "next_token": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "A token to retrieve the next page of items in the collection."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether there are more items in the collection."
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "total_count",
+                    "next_token",
+                    "has_more"
+                  ],
+                  "description": "A time series of AI credit usage, broken down by day, root organization, model, provider, user, and credit pool. Rows include `app_id` and `app_name` when every usage record in the row belongs to one app."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usage/ai_tokens/byok": {
+      "get": {
+        "summary": "Get BYOK AI token usage",
+        "description": "Returns a daily time series of AI tokens consumed through customer-provided provider keys, broken down by day, root organization, model, provider, and user. Rows include `app_id` and `app_name` when every usage record in the row belongs to one app. Results are paginated with a default limit of 50 and support the `limit` and `next_token` query parameters. The API token must have exactly one `usage` scope.",
+        "tags": [
+          "Usage"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Enterprise"
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A comma separated list of org ids to retrieve usage data for",
+              "example": "org_id1,org_id2"
+            },
+            "required": false,
+            "name": "org_ids",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "The start date of the date range",
+              "example": "2024-01-15"
+            },
+            "required": true,
+            "name": "start_date",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "The end date of the date range. If not specified, then minimum(start_date + 30 days, today - 1) is used.",
+              "example": "2024-01-30"
+            },
+            "required": false,
+            "name": "end_date",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Maximum number of items to return per page. Defaults to 50. Valid range: 1-100.",
+              "example": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cursor token for retrieving the next page of results. Obtained from the next_token field of a previous response.",
+              "example": "eyJ2ZXJzaW9uIjoxLCJkYXkiOiIyMDI2LTAxLTAyIn0..."
+            },
+            "required": false,
+            "name": "next_token",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The BYOK AI token usage rows for the selected organizations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Whether the API request was successful."
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "day": {
+                            "type": "string",
+                            "description": "The day the usage occurred, in YYYY-MM-DD format (UTC)",
+                            "example": "2026-01-02"
+                          },
+                          "org_id": {
+                            "type": "string",
+                            "description": "The id of the organization the usage is attributed to"
+                          },
+                          "surface_area": {
+                            "type": "string",
+                            "description": "The Retool surface area that originated the AI usage, as a human-readable label. Surfaces we do not yet have a label for are reported as \"Others\".",
+                            "example": "Apps"
+                          },
+                          "model": {
+                            "type": "string",
+                            "description": "The name of the AI model that was used"
+                          },
+                          "provider_name": {
+                            "type": "string",
+                            "description": "The name of the AI provider that served the model"
+                          },
+                          "input_tokens": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "The number of input tokens consumed on the given day"
+                          },
+                          "output_tokens": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "The number of output tokens produced on the given day"
+                          },
+                          "cache_read_tokens": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "The number of tokens read from the provider prompt cache on the given day"
+                          },
+                          "cache_write_tokens": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "The number of tokens written to the provider prompt cache on the given day"
+                          },
+                          "user_id": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The id of the user the usage is attributed to"
+                          },
+                          "user_email": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The email of the user the usage is attributed to"
+                          },
+                          "app_id": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The page UUID of the app this row is attributed to. Set only when every usage record in the row belongs to the same app; otherwise null.",
+                            "example": "6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b"
+                          },
+                          "app_name": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The current name of the app this row is attributed to. Null when the row has no single app attribution or the app was deleted."
+                          },
+                          "resource_id": {
+                            "type": "integer",
+                            "format": "int64",
+                            "nullable": true,
+                            "description": "The id of the AI resource used to serve the request"
+                          },
+                          "resource_display_name": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "The display name of the AI resource used to serve the request"
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "org_id",
+                          "surface_area",
+                          "model",
+                          "provider_name",
+                          "input_tokens",
+                          "output_tokens",
+                          "cache_read_tokens",
+                          "cache_write_tokens",
+                          "user_id",
+                          "user_email",
+                          "app_id",
+                          "app_name",
+                          "resource_id",
+                          "resource_display_name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "An array of requested items."
+                    },
+                    "total_count": {
+                      "type": "number",
+                      "description": "Total number of items in the response."
+                    },
+                    "next_token": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "A token to retrieve the next page of items in the collection."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "Whether there are more items in the collection."
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "total_count",
+                    "next_token",
+                    "has_more"
+                  ],
+                  "description": "A time series of BYOK (bring-your-own-key) AI token usage, broken down by day, org, model, provider, user, and resource. Rows include `app_id` and `app_name` when every usage record in the row belongs to one app."
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

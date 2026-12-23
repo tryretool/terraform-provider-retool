@@ -1,0 +1,201 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/usage/ai_credits?end_date=2026-01-02&limit=100&org_ids=org_alpha%2Corg_beta&start_date=2026-01-01
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 729
+        uncompressed: false
+        body: '{"success":true,"data":[{"day":"2026-01-01","org_id":"org_alpha","surface_area":"Apps","model":"claude-sonnet-4-5","provider_name":"anthropic","user_id":"user_abc","user_email":"builder@example.com","app_id":"6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b","app_name":"Usage Dashboard","credits":1234567890.25,"credits_pool_source":"org_pool","additional_ai_credits_pool_id":null},{"day":"2026-01-02","org_id":"org_beta","surface_area":"Others","model":"gpt-4o","provider_name":"openAI","user_id":null,"user_email":null,"app_id":null,"app_name":null,"credits":0.5,"credits_pool_source":"additional_ai_credits_pool","additional_ai_credits_pool_id":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 1.002267ms
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/usage/ai_tokens/byok?end_date=2026-01-02&limit=100&org_ids=org_alpha%2Corg_beta&start_date=2026-01-01
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 784
+        uncompressed: false
+        body: '{"success":true,"data":[{"day":"2026-01-01","org_id":"org_alpha","surface_area":"Apps","model":"claude-sonnet-4-5","provider_name":"anthropic","input_tokens":1000000000,"output_tokens":2500000,"cache_read_tokens":125000,"cache_write_tokens":5000,"user_id":"user_abc","user_email":"builder@example.com","app_id":"6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b","app_name":"Usage Dashboard","resource_id":77,"resource_display_name":"Claude key"},{"day":"2026-01-02","org_id":"org_beta","surface_area":"Others","model":"gpt-4o","provider_name":"openAI","input_tokens":1,"output_tokens":2,"cache_read_tokens":3,"cache_write_tokens":4,"user_id":null,"user_email":null,"app_id":null,"app_name":null,"resource_id":null,"resource_display_name":null}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 730.632µs
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/usage/ai_credits?end_date=2026-01-02&limit=100&org_ids=org_alpha%2Corg_beta&start_date=2026-01-01
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 729
+        uncompressed: false
+        body: '{"success":true,"data":[{"day":"2026-01-01","org_id":"org_alpha","surface_area":"Apps","model":"claude-sonnet-4-5","provider_name":"anthropic","user_id":"user_abc","user_email":"builder@example.com","app_id":"6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b","app_name":"Usage Dashboard","credits":1234567890.25,"credits_pool_source":"org_pool","additional_ai_credits_pool_id":null},{"day":"2026-01-02","org_id":"org_beta","surface_area":"Others","model":"gpt-4o","provider_name":"openAI","user_id":null,"user_email":null,"app_id":null,"app_name":null,"credits":0.5,"credits_pool_source":"additional_ai_credits_pool","additional_ai_credits_pool_id":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 539.252µs
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/usage/ai_tokens/byok?end_date=2026-01-02&limit=100&org_ids=org_alpha%2Corg_beta&start_date=2026-01-01
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 784
+        uncompressed: false
+        body: '{"success":true,"data":[{"day":"2026-01-01","org_id":"org_alpha","surface_area":"Apps","model":"claude-sonnet-4-5","provider_name":"anthropic","input_tokens":1000000000,"output_tokens":2500000,"cache_read_tokens":125000,"cache_write_tokens":5000,"user_id":"user_abc","user_email":"builder@example.com","app_id":"6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b","app_name":"Usage Dashboard","resource_id":77,"resource_display_name":"Claude key"},{"day":"2026-01-02","org_id":"org_beta","surface_area":"Others","model":"gpt-4o","provider_name":"openAI","input_tokens":1,"output_tokens":2,"cache_read_tokens":3,"cache_write_tokens":4,"user_id":null,"user_email":null,"app_id":null,"app_name":null,"resource_id":null,"resource_display_name":null}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 272.236µs
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/usage/ai_credits?end_date=2026-01-02&limit=100&org_ids=org_alpha%2Corg_beta&start_date=2026-01-01
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 729
+        uncompressed: false
+        body: '{"success":true,"data":[{"day":"2026-01-01","org_id":"org_alpha","surface_area":"Apps","model":"claude-sonnet-4-5","provider_name":"anthropic","user_id":"user_abc","user_email":"builder@example.com","app_id":"6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b","app_name":"Usage Dashboard","credits":1234567890.25,"credits_pool_source":"org_pool","additional_ai_credits_pool_id":null},{"day":"2026-01-02","org_id":"org_beta","surface_area":"Others","model":"gpt-4o","provider_name":"openAI","user_id":null,"user_email":null,"app_id":null,"app_name":null,"credits":0.5,"credits_pool_source":"additional_ai_credits_pool","additional_ai_credits_pool_id":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 507.476µs
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/usage/ai_tokens/byok?end_date=2026-01-02&limit=100&org_ids=org_alpha%2Corg_beta&start_date=2026-01-01
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 784
+        uncompressed: false
+        body: '{"success":true,"data":[{"day":"2026-01-01","org_id":"org_alpha","surface_area":"Apps","model":"claude-sonnet-4-5","provider_name":"anthropic","input_tokens":1000000000,"output_tokens":2500000,"cache_read_tokens":125000,"cache_write_tokens":5000,"user_id":"user_abc","user_email":"builder@example.com","app_id":"6f1c2a7e-7d4e-4b1e-9a2b-0c3d4e5f6a7b","app_name":"Usage Dashboard","resource_id":77,"resource_display_name":"Claude key"},{"day":"2026-01-02","org_id":"org_beta","surface_area":"Others","model":"gpt-4o","provider_name":"openAI","input_tokens":1,"output_tokens":2,"cache_read_tokens":3,"cache_write_tokens":4,"user_id":null,"user_email":null,"app_id":null,"app_name":null,"resource_id":null,"resource_display_name":null}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 239.07µs

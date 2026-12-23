@@ -1,0 +1,102 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/usage_controls?limit=100
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 787
+        uncompressed: false
+        body: '{"success":true,"data":[{"id":"11111111-1111-1111-1111-111111111111","control_type":"AI_USAGE_BLOCK","subject_type":"EMAIL","subject_email":"ai-controls@example.com","subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":null,"usage_target_type":"AI_CREDITS_ALL_MODELS","usage_target":null,"threshold":1000,"updated_at":"2026-12-20T10:00:00.000Z"},{"id":"22222222-2222-2222-2222-222222222222","control_type":"AI_USAGE_NOTIFICATION","subject_type":"RETOOLOS_AGENT","subject_email":null,"subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":"33333333-4444-5555-6666-777777777777","usage_target_type":"BYOK_ALL_MODELS","usage_target":null,"threshold":5000,"updated_at":"2026-12-19T10:00:00.000Z"}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 884.273µs
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/usage_controls?limit=100
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 787
+        uncompressed: false
+        body: '{"success":true,"data":[{"id":"11111111-1111-1111-1111-111111111111","control_type":"AI_USAGE_BLOCK","subject_type":"EMAIL","subject_email":"ai-controls@example.com","subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":null,"usage_target_type":"AI_CREDITS_ALL_MODELS","usage_target":null,"threshold":1000,"updated_at":"2026-12-20T10:00:00.000Z"},{"id":"22222222-2222-2222-2222-222222222222","control_type":"AI_USAGE_NOTIFICATION","subject_type":"RETOOLOS_AGENT","subject_email":null,"subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":"33333333-4444-5555-6666-777777777777","usage_target_type":"BYOK_ALL_MODELS","usage_target":null,"threshold":5000,"updated_at":"2026-12-19T10:00:00.000Z"}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 531.089µs
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: recorded.retool.dev
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers:
+            User-Agent:
+                - OpenAPI-Generator/1.0.0/go
+        url: https://recorded.retool.dev/api/v2/ai_controls/usage_controls?limit=100
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 787
+        uncompressed: false
+        body: '{"success":true,"data":[{"id":"11111111-1111-1111-1111-111111111111","control_type":"AI_USAGE_BLOCK","subject_type":"EMAIL","subject_email":"ai-controls@example.com","subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":null,"usage_target_type":"AI_CREDITS_ALL_MODELS","usage_target":null,"threshold":1000,"updated_at":"2026-12-20T10:00:00.000Z"},{"id":"22222222-2222-2222-2222-222222222222","control_type":"AI_USAGE_NOTIFICATION","subject_type":"RETOOLOS_AGENT","subject_email":null,"subject_group_id":null,"subject_org_sid":null,"subject_retoolos_agent_id":"33333333-4444-5555-6666-777777777777","usage_target_type":"BYOK_ALL_MODELS","usage_target":null,"threshold":5000,"updated_at":"2026-12-19T10:00:00.000Z"}],"total_count":2,"next_token":null,"has_more":false}'
+        headers:
+            Content-Type:
+                - application/json; charset=utf-8
+        status: 200 OK
+        code: 200
+        duration: 518µs
